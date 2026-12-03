@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { listFoods } from '../api/client.js';
-
+import './FoodListPage.css' ;
 /**
  * หน้า 1 — รายการอาหาร
  *
@@ -14,6 +14,8 @@ import { listFoods } from '../api/client.js';
 export default function FoodListPage() {
   const [rows, setRows] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [search , setSearch] = useState("")
+  
 
   useEffect(() => {
     listFoods({ page: 1, pageSize: 10 })
@@ -23,10 +25,20 @@ export default function FoodListPage() {
 
   if (loading) return <p style={{ padding: 32 }}>กำลังโหลด…</p>;
 
+  
+  const handleSearchBar = (e) => {
+    setSearch(e.target.value)
+    };
+  
   return (
     <main style={{ padding: 32 }}>
       <h1>รายการอาหาร</h1>
       <p>เชื่อมต่อ API ได้แล้ว พบ {rows.length} รายการ — เริ่มสร้าง UI ตามดีไซน์ได้เลย</p>
+      <div className='search-container'>
+        <input type='text' placeholder='พิมพ์ชื่ออาหาร หรือวัตถุดิบ' value={search} onChange={handleSearchBar}>
+        </input>
+      </div>
+      
       <ul>
         {rows.map((r) => (
           <li key={r.id}>

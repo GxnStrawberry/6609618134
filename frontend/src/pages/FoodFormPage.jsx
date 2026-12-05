@@ -14,10 +14,11 @@
  *  - ถ้า API คืน 422 ให้ map err.fields ลงแต่ละช่อง
  */
 import React, { useEffect, useState } from 'react';
-
+import { Link } from 'react-router-dom';
 export default function FoodFormPage({ mode }) {
   return (
     <main style={{ padding: 32 }}>
+      <p><Link to='/foods'>← กลับไปรายการอาหาร</Link></p>
       <h1>{mode === 'edit' ? 'แก้ไขอาหาร' : 'เพิ่มอาหาร'}</h1>
       <p>ยังไม่ได้ทำ — ดูรายการงานในคอมเมนต์หัวไฟล์</p>
     </main>

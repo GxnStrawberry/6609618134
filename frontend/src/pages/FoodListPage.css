@@ -2,30 +2,53 @@
 .search-container {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  margin-top: 24px;
-  padding: 24px;
+  gap: var(--field-gap);
+  margin-top: var(--section-gap);
+  padding: var(--card-padding);
   background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
 }
 
 .search-container label {
-  font-size: 14px;
+  font-size: var(--font-label);
   font-weight: 500;
 }
 
 .search-container input {
   width: 100%;
-  height: 44px;
+  height: var(--control-height);
   padding: 0 14px;
-  font-size: 15px;
+  font-size:var(--font-body);
   border: 1px solid var(--color-input-border);
-  border-radius: 8px;
+  border-radius:var(--radius-control);
   outline: none;
+  box-sizing: border-box;
 }
 
 .search-container input:focus {
   border-color: var(--color-primary);
   box-shadow: 0 0 0 3px #7FB8AB;
+}
+.table-card{
+   margin-top: 24px;
+   overflow: hidden;
+   background: var(--color-surface);
+   border: 1px solid var(--color-border);
+   border-radius: var(--radius-card);
+}
+.table-card table {
+    width: 100%;
+    border-collapse: collapse;
+}
+.table-card th,td {
+    padding: 10px 24px;
+    text-align: left;
+    border-bottom:1px solid var(--color-line) ;
+}
+.table-card th {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--color-head-text);
 }

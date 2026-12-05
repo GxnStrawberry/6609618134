@@ -19,7 +19,9 @@ export default function FoodListPage() {
 
   useEffect(() => {
     listFoods({ page: 1, pageSize: 10 })
-      .then((res) => setRows(res.data))
+      .then((res) => {
+        console.log(res.data[0]);
+        setRows(res.data)})
       .finally(() => setLoading(false));
   }, []);
 
@@ -29,6 +31,9 @@ export default function FoodListPage() {
   const handleSearchBar = (e) => {
     setSearch(e.target.value)
     };
+
+
+  
   
   return (
     <main style={{ padding: 32 }}>
@@ -39,13 +44,37 @@ export default function FoodListPage() {
         </input>
       </div>
       
-      <ul>
+      <div className='table-card'>
+        <table>
+          <thead>
+            <tr>
+              <th className='listname-food'>ชื่ออาหาร</th>
+              <th className='listname-math'>วัตถุดิบ</th>
+              <th className='listname-price'>ราคารวมต้นทุน</th>
+              <th className='listname-edit'>จัดการ</th>
+            </tr>
+          </thead>
+            <tbody>
+            {rows.map((r) => (
+              <tr key={r.id}>
+                <td>{r.name}</td>
+                <td>{r.ingredientSummary}</td>
+                <td>{r.totalCost.toFixed(2)}</td>
+                <td></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        
+      </div>
+      {/* <ul className='food-rows-container'>
         {rows.map((r) => (
+          
           <li key={r.id}>
             {r.name} — ฿ {r.totalCost.toFixed(2)}
           </li>
         ))}
-      </ul>
+      </ul> */}
     </main>
   );
 }

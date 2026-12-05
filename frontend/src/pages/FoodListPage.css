@@ -51,4 +51,25 @@
     font-size: 14px;
     font-weight: 600;
     color: var(--color-head-text);
+    text-align: left;
+}
+.btn-add {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--control-height);
+  padding: 0 20px;
+  border: 0;
+  border-radius: var(--radius-control);
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+  font-family: inherit;
+  font-size: var(--font-body);
+  font-weight: 600;
+  cursor: pointer;
+  float: right; 
+  margin-top: -22px;
+}
+.btn-add:hover{
+   background-color: var(--color-primary-hover);
 }

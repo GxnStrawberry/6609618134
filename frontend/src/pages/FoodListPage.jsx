@@ -37,11 +37,13 @@ export default function FoodListPage() {
   
   
   return (
-    <main style={{ padding: 32 }}>
+    <main  style={{ padding: 32 }}>
       <h1>รายการอาหาร</h1>
-      <p>เชื่อมต่อ API ได้แล้ว พบ {rows.length} รายการ — เริ่มสร้าง UI ตามดีไซน์ได้เลย
       <button className='btn-add' type='button' onClick={() => navigate('/foods/new')}>+ เพิ่มอาหาร</button>
-      </p>
+      
+      <p>เชื่อมต่อ API ได้แล้ว พบ {rows.length} รายการ — เริ่มสร้าง UI ตามดีไซน์ได้เลย</p>
+      
+      
       <div className='search-container'>
         <input type='text' placeholder='พิมพ์ชื่ออาหาร หรือวัตถุดิบ' value={search} onChange={handleSearchBar}>
         </input>

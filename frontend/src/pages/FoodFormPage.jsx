@@ -13,6 +13,8 @@
  *  - ปุ่มบันทึกยิง POST หรือ PUT แล้วพาไปหน้ารายละเอียด
  *  - ถ้า API คืน 422 ให้ map err.fields ลงแต่ละช่อง
  */
+import React, { useEffect, useState } from 'react';
+
 export default function FoodFormPage({ mode }) {
   return (
     <main style={{ padding: 32 }}>

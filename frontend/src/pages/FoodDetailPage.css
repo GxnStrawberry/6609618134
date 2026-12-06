@@ -1,0 +1,14 @@
+.food-card{
+    display: flex;
+    flex-direction: column;
+    gap: var(--field-gap);
+    margin-top: var(--section-gap);
+    padding: var(--card-padding);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+}
+.excel-math{
+    background-color: var(--color-page);
+}

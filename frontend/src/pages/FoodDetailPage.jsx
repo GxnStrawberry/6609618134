@@ -11,6 +11,7 @@
 import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { getFood } from '../api/client';
+import './FoodDetailPage.css';
 
 export default function FoodDetailPage() {
   const {id} = useParams() ; 
@@ -35,6 +36,32 @@ export default function FoodDetailPage() {
     <main style={{ padding: 32 }}>
       <h1>{food.name}</h1>
       <p>{food.description}</p>
+      
+      <div>
+        <thead className='food-card'> <h2>วัตถุดิบ</h2>
+          <tr className='excel-math'>
+            <th>ชื่อวัตถุดิบ</th>
+            <th>ปริมาณ</th>
+            <th>ต้นทุน/หน่วย (บาท)</th>
+            <th>รวม (บาท)</th>
+          </tr>
+        </thead>
+        <tbody>
+          {food.ingredients.map((ing) => (
+            <tr key={ing.ingredients}>
+              <td>
+                <div>{ing.name}</div>
+                {ing.note && <div>{ing.note}</div>}
+              </td>
+              <td>{ing.quantity}</td>
+
+            </tr>
+          ))}
+
+        </tbody>
+
+      </div>
+
 
 
     </main>

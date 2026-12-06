@@ -52,7 +52,7 @@ export default function FoodListPage() {
   
   
   return (
-    <main  style={{ padding: 32 }}>
+    <main className='mainfood-contanier' style={{ padding: 32 }}>
       <h1>รายการอาหาร</h1>
       <button className='btn-add' type='button' onClick={() => navigate('/foods/new')}>+ เพิ่มอาหาร</button>
       

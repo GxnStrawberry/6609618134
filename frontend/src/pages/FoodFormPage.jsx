@@ -15,12 +15,39 @@
  */
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import './FoodFormPage.css';
+
+
 export default function FoodFormPage({ mode }) {
+  const [namefood , setNamefood] = useState("");
+  const [note ,setNote ] = useState("");
+
+
+
+
+
+
   return (
-    <main style={{ padding: 32 }}>
+    <main className='form-page' style={{ padding: 32 }}>
       <p><Link to='/foods'>← กลับไปรายการอาหาร</Link></p>
       <h1>{mode === 'edit' ? 'แก้ไขอาหาร' : 'เพิ่มอาหาร'}</h1>
-      <p>ยังไม่ได้ทำ — ดูรายการงานในคอมเมนต์หัวไฟล์</p>
+      <p>กรอกชื่ออาหารและวัตถุดิบ ช่องที่มี * จำเป็นต้องกรอก</p>
+      <section className='food-card'>
+
+      
+      <div  className='namefood-container'>ข้อมูลอาหาร</div>
+      <div className='filed-food'>
+        <label htmlFor='food-name'>ชื่ออาหาร *</label>
+        <input className="inputfood-name" id='food-name' type='text' placeholder='เช่น ข้าวผัดกะเพราไก่' value={namefood} onChange={(e) => setNamefood(e.target.value)}></input>
+      </div>
+      
+      <div className='tiltle-container'>
+        <label htmlFor='food-note'>คำอธิบายเมนู</label>
+        <input className="inputiltle-food" id='food-note' type='text' placeholder='อธิบายเมนูสั้นๆ เช่น รสชาติ หรือวิธีเสิร์ฟ' rows={4} value={note} onChange={(e) => setNote(e.target.value)}></input>
+      </div>
+      </section>
+
+
     </main>
   );
 }

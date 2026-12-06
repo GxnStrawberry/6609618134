@@ -75,14 +75,24 @@ export default function FoodListPage() {
             </tr>
           </thead>
             <tbody>
-            {rows.map((r) => (
+              {loading ? (
+                <tr><td className="empty-state" colSpan={4}>กำลังโหลด...</td></tr>
+              ) : rows.length === 0 ? (
+                <tr>
+                  <td className='empty-food'>
+                    <b>ไม่พบอาหารที่ตรงเงื่อนไข</b><br/>ลองเปลี่ยนคำค้นหา
+                  </td>
+                </tr>
+              ) : (
+            rows.map((r) => (
               <tr key={r.id}>
                 <td className='list-food'>{r.name}</td>
                 <td className='list-ingredient'>{r.ingredientSummary}</td>
                 <td className='list-price'> ฿ {r.totalCost.toFixed(2)}</td>
                 <td className='list-edit'><Link to={`/foods/${r.id}`}>ดู</Link> <Link to={`/foods/${r.id}/edit`}>แก้ไข</Link></td>
               </tr>
-            ))}
+            ))
+          )}
           </tbody>
         </table>
         <div className='table-footer'>

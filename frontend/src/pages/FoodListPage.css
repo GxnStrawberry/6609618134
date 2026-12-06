@@ -73,3 +73,12 @@
 .btn-add:hover{
    background-color: var(--color-primary-hover);
 }
+.tiltle{
+    color: var(--color-text-muted);
+}
+.list-food{
+    color: var(--color-primary);
+}
+.list-ingredient{
+    color: var(--color-text-muted);
+}

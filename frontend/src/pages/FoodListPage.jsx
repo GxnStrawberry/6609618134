@@ -2,12 +2,13 @@ import { useEffect, useState } from 'react';
 import { listFoods } from '../api/client.js';
 import { useNavigate } from 'react-router-dom';
 import './FoodListPage.css' ;
+import { Link } from 'react-router-dom';
 /**
  * หน้า 1 — รายการอาหาร
  *
  * TODO ที่ต้องทำให้ครบตามดีไซน์
  *  - header และแถบหัวเรื่องพร้อมปุ่ม "เพิ่มอาหาร"
- *  - การ์ดค้นหา ใส่ debounce ก่อนยิง API
+ *  - การ์ดค้นหา ใส่ debounce 300ms ก่อนยิง API
  *  - ตาราง 4 คอลัมน์ ชื่ออาหาร / วัตถุดิบ / ราคารวมต้นทุน / จัดการ
  *  - empty state เมื่อค้นไม่พบ
  *  - แถบท้ายตาราง จำนวนรายการ และปุ่มแบ่งหน้า
@@ -41,7 +42,7 @@ export default function FoodListPage() {
       <h1>รายการอาหาร</h1>
       <button className='btn-add' type='button' onClick={() => navigate('/foods/new')}>+ เพิ่มอาหาร</button>
       
-      <p>เชื่อมต่อ API ได้แล้ว พบ {rows.length} รายการ — เริ่มสร้าง UI ตามดีไซน์ได้เลย</p>
+      <p className='tiltle'>จัดการข้อมูลอาหารและวัตถุดิบ</p>
       
       
       <div className='search-container'>
@@ -62,10 +63,10 @@ export default function FoodListPage() {
             <tbody>
             {rows.map((r) => (
               <tr key={r.id}>
-                <td>{r.name}</td>
-                <td>{r.ingredientSummary}</td>
-                <td> ฿ {r.totalCost.toFixed(2)}</td>
-                <td></td>
+                <td className='list-food'>{r.name}</td>
+                <td className='list-ingredient'>{r.ingredientSummary}</td>
+                <td className='list-price'> ฿ {r.totalCost.toFixed(2)}</td>
+                <td className='list-edit'><Link to='/foods/:id'>ดู</Link> <Link to='/foods/:id/edit'>แก้ไข</Link></td>
               </tr>
             ))}
           </tbody>

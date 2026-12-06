@@ -18,17 +18,32 @@ export default function FoodListPage() {
   const [loading, setLoading] = useState(true);
   const [search , setSearch] = useState("")
   const navigate = useNavigate();
+  const [debounce , setDebounce] = useState("") ; 
+
 
   useEffect(() => {
-    listFoods({ page: 1, pageSize: 10 })
+    const time = setTimeout(() => setDebounce(search.trim()), 300)
+    return () => clearTimeout(time)
+  }, [search]);
+
+  useEffect(() => {
+    let cancel = false ; 
+    setLoading(true) ; 
+
+    listFoods({ q: debounce , page: 1, pageSize: 10 })
       .then((res) => {
-        console.log(res.data[0]);
-        setRows(res.data)})
-      .finally(() => setLoading(false));
-  }, []);
+        if (!cancel)
+          setRows(res.data);
+      })
+      .finally(() => {
+        if (!cancel)
+          setLoading(false)});
+    return () => {cancel = true}
+  }, [debounce]);
 
   if (loading) return <p style={{ padding: 32 }}>กำลังโหลด…</p>;
 
+  
   
   const handleSearchBar = (e) => {
     setSearch(e.target.value)
@@ -66,7 +81,7 @@ export default function FoodListPage() {
                 <td className='list-food'>{r.name}</td>
                 <td className='list-ingredient'>{r.ingredientSummary}</td>
                 <td className='list-price'> ฿ {r.totalCost.toFixed(2)}</td>
-                <td className='list-edit'><Link to='/foods/:id'>ดู</Link> <Link to='/foods/:id/edit'>แก้ไข</Link></td>
+                <td className='list-edit'><Link to={`/foods/${r.id}`}>ดู</Link> <Link to={`/foods/${r.id}/edit`}>แก้ไข</Link></td>
               </tr>
             ))}
           </tbody>

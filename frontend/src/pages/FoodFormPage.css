@@ -1,5 +1,5 @@
 .form-page {
-  max-width: 960px; /* TODO: var(--max-width-narrow) */
+  max-width: 960px;
   margin: 0 auto;
   padding: var(--page-padding);
 }

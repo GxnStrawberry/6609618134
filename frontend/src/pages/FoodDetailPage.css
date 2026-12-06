@@ -1,3 +1,8 @@
+.main-container{
+    max-width: 960px;
+    margin: 0 auto;
+    padding: var(--page-padding);
+}
 .food-card{
     display: flex;
     flex-direction: column;
@@ -9,6 +14,47 @@
     border-radius: var(--radius-card);
     box-shadow: var(--shadow-card);
 }
-.excel-math{
+.food-card h2 {
+    margin: 0 0 16px;
+    font-size: var(--font-h2);
+    font-weight: 600;
+}
+.food-card table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    border: 1px solid var(--color-table-border);
+    border-radius: var(--radius-control);
+    overflow: hidden;
+}
+.food-card {
+  padding: 12px 16px;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--color-row-sep);
+}
+.food-card  {
+  padding: 12px 16px;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--color-row-sep);
+}
+.excel-math {
     background-color: var(--color-page);
+    color: var(--color-table-head-text);
+    text-align: left;
+}
+.excel-total{
+    text-align: center;
+    background-color: var(--color-page);
+}
+.total-label{
+    text-align: right;
+    font-weight: 600;
+}
+.sub-total{
+    text-align: right;
+}
+.sum-total{
+    text-align: center;
 }

@@ -34,37 +34,45 @@ export default function FoodDetailPage() {
   }
 
   return (
-    <main style={{ padding: 32 }}>
+    <main className='main-container' style={{ padding: 32 }}>
       <h1>{food.name}</h1>
       <p>{food.description}</p>
-      
-      <div>
-        <thead className='food-card'> <h2>วัตถุดิบ</h2>
-          <tr className='excel-math'>
-            <th>ชื่อวัตถุดิบ</th>
-            <th>ปริมาณ</th>
-            <th>ต้นทุน/หน่วย (บาท)</th>
-            <th>รวม (บาท)</th>
+      <section className='food-card'>
+      <table>
+        <thead > <h2>วัตถุดิบ</h2>
+          <tr>
+            <th className='excel-math'>ชื่อวัตถุดิบ</th>
+            <th className='excel-total'>ปริมาณ</th>
+            <th className='excel-total'>ต้นทุน/หน่วย (บาท)</th>
+            <th className='excel-total'>รวม (บาท)</th>
           </tr>
         </thead>
         <tbody>
           {food.ingredients.map((ing) => (
             <tr key={ing.ingredients}>
-              <td>
+              <td >
                 <div>{ing.name}</div>
                 {ing.note && <div>{ing.note}</div>}
               </td>
-              <td>{ing.quantity}</td>
-              <td>฿ {ing.costPerUnit.toFixed(2)}</td>
-              <td>฿ {ing.lineTotal.toFixed(2)}</td>
-
-             
+              <td className='sub-total'>{ing.quantity}</td>
+              <td className='sub-total'>฿ {ing.costPerUnit.toFixed(2)}</td>
+              <td className='sum-total'>฿ {ing.lineTotal.toFixed(2)}</td>
             </tr>
           ))}
 
         </tbody>
 
-      </div>
+        <tfoot> 
+          <tr>
+            <td className='total-label' colSpan={3}>ราคารวมต้นทุน</td>
+            <td>฿ {food.totalCost.toFixed(2)}</td>
+          </tr>
+        </tfoot>
+      </table>
+
+      
+    </section>
+
 
 
 

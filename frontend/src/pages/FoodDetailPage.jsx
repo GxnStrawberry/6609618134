@@ -32,6 +32,7 @@ export default function FoodDetailPage() {
   if (error){
     return
   }
+
   return (
     <main style={{ padding: 32 }}>
       <h1>{food.name}</h1>
@@ -54,7 +55,10 @@ export default function FoodDetailPage() {
                 {ing.note && <div>{ing.note}</div>}
               </td>
               <td>{ing.quantity}</td>
+              <td>฿ {ing.costPerUnit.toFixed(2)}</td>
+              <td>฿ {ing.lineTotal.toFixed(2)}</td>
 
+             
             </tr>
           ))}
 

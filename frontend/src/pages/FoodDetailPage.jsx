@@ -18,7 +18,6 @@ export default function FoodDetailPage() {
   const [loading , setLoading] = useState(true);
   const [error , setError] = useState(false);
 
-
   useEffect (() => {
     getFood(id)
     .then((res) => setFood(res.data))
@@ -35,7 +34,7 @@ export default function FoodDetailPage() {
   return (
     <main style={{ padding: 32 }}>
       <h1>{food.name}</h1>
-      <p>ยังไม่ได้ทำ — ดูรายการงานในคอมเมนต์หัวไฟล์</p>
+      <p>{food.description}</p>
 
 
     </main>

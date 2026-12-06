@@ -41,7 +41,6 @@ export default function FoodListPage() {
     return () => {cancel = true}
   }, [debounce]);
 
-  if (loading) return <p style={{ padding: 32 }}>กำลังโหลด…</p>;
 
   
   

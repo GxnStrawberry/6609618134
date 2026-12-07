@@ -16,11 +16,29 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import './FoodFormPage.css';
+import { getFood } from '../api/client';
+import { useParams } from 'react-router-dom';
 
 
 export default function FoodFormPage({ mode }) {
   const [namefood , setNamefood] = useState("");
   const [note ,setNote ] = useState("");
+  const [loading ,setLoading] = useState(mode === "edit");
+  const {id} = useParams() ; 
+
+  useEffect (() => {
+    if (mode === 'edit' && id)
+      setLoading(true);
+      getFood(id)
+      .then((res) =>{ 
+        const food =  res.data; 
+        setNamefood(food.name)
+        setNote(food.description)
+      })
+      .finally(() => setLoading(false))
+      
+  }, [mode , id])
+  
 
 
 

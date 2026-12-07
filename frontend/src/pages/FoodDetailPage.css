@@ -39,13 +39,39 @@
   vertical-align: top;
   border-bottom: 1px solid var(--color-row-sep);
 }
+.food-header{
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: var(--section-gap);
+}
+.food-action{
+    display: flex;
+    gap: 12px;
+    flex-shrink: 0;
+}
+.food-info h1 {
+    font-size: var(--font-h1);
+    color: var(--color-text);
+}
+.food-info p{
+    font-size: var(--font-body);
+    color: var(--color-text-muted);
+}
 .excel-math {
     background-color: var(--color-page);
     color: var(--color-table-head-text);
     text-align: left;
 }
 .excel-total{
+    text-align: right;
+    color: var(--color-table-head-text);
+    background-color: var(--color-page);
+}
+.excel-sumtotal{
     text-align: center;
+    color: var(--color-table-head-text);
     background-color: var(--color-page);
 }
 .total-label{
@@ -57,4 +83,45 @@
 }
 .sum-total{
     text-align: center;
+    
+}
+.btn-delet{
+    height: var(--control-height);
+    padding: 0 20px;
+    border-radius: var(--radius-control);
+    font-family: var(--font-family);
+    font-size: var(--font-body);
+    font-weight: 500;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--color-surface);
+    color: var(--color-error-text);
+    border: 1px solid var(--color-error-border);
+}
+.btn-delet:hover{
+    background-color: var(--color-error-bg);
+}
+.btn-edit{
+    height: var(--control-height);
+    padding: 0 20px;
+    border-radius: var(--radius-control);
+    font-family: var(--font-family);
+    font-size: var(--font-body);
+    font-weight: 500;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--color-primary);
+    color: var(--color-on-primary);
+    border: 1px solid var(--color-primary);
+}
+.btn-edit:hover{
+    background-color: var(--color-primary-hover);
+    border-color: var(--color-primary-hover);
+}
+.sum-total{
+    align-items: center;
 }

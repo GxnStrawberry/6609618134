@@ -11,6 +11,8 @@
 import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { getFood } from '../api/client';
+import { Link } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import './FoodDetailPage.css';
 
 export default function FoodDetailPage() {
@@ -18,6 +20,7 @@ export default function FoodDetailPage() {
   const [food , setFood] = useState(null) ; 
   const [loading , setLoading] = useState(true);
   const [error , setError] = useState(false);
+  const navigate = useNavigate();
 
   useEffect (() => {
     getFood(id)
@@ -35,8 +38,22 @@ export default function FoodDetailPage() {
 
   return (
     <main className='main-container' style={{ padding: 32 }}>
-      <h1>{food.name}</h1>
-      <p>{food.description}</p>
+      <div>
+      <Link to='/foods'>รายการอาหาร  </Link> 
+      <span>/ {food.name}</span>
+      </div>
+
+      <div className='food-header'>
+        <div className='food-info'>
+          <h1>{food.name}</h1>
+          <p>{food.description}</p>
+        </div>
+        <div className='food-action'>
+          <button className='btn-delet' >ลบ</button>
+          <button className='btn-edit' >แก้ไข</button>
+        </div>
+      </div>
+
       <section className='food-card'>
       <table>
         <thead > <h2>วัตถุดิบ</h2>
@@ -44,7 +61,7 @@ export default function FoodDetailPage() {
             <th className='excel-math'>ชื่อวัตถุดิบ</th>
             <th className='excel-total'>ปริมาณ</th>
             <th className='excel-total'>ต้นทุน/หน่วย (บาท)</th>
-            <th className='excel-total'>รวม (บาท)</th>
+            <th className='excel-sumtotal'>รวม (บาท)</th>
           </tr>
         </thead>
         <tbody>
@@ -62,10 +79,10 @@ export default function FoodDetailPage() {
 
         </tbody>
 
-        <tfoot> 
+        <tfoot className='footer-card'> 
           <tr>
             <td className='total-label' colSpan={3}>ราคารวมต้นทุน</td>
-            <td>฿ {food.totalCost.toFixed(2)}</td>
+            <td className='sum-total'>฿ {food.totalCost.toFixed(2)}</td>
           </tr>
         </tfoot>
       </table>

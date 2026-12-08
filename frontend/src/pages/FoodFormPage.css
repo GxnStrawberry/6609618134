@@ -48,6 +48,7 @@
 }
 .table-name{
     width: 100%;
+    border-collapse: collapse;
     border-collapse: separate;
     border:1px solid var(--color-table-border) ;
     border-radius: var(--radius-control);
@@ -63,4 +64,173 @@
     border-bottom: 1px solid var(--color-row-sep);
     border-right: 1px solid var(--color-row-sep);
     text-align: left;
+}
+.table-name thead th:first-child {
+    width: 44px;
+    text-align: center;
+    padding: 12px 0;
+}
+.table-name thead th:nth-child(3) {
+    width: 130px;
+}
+
+.table-name thead th:nth-child(4),.table-name thead th:nth-child(5) {
+    width: 160px;
+    text-align: right;
+}
+
+.table-name thead th:last-child {
+    width: 60px;
+    border-right: none;
+}
+.table-name tbody tr {
+    background-color: var(--color-surface);
+}
+
+.table-name tbody tr:nth-child(even) {
+    background-color: var(--color-row-zebra);
+}
+
+.table-name tbody tr.row-selected {
+    background-color: var(--color-row-selected);
+}
+
+.table-name tbody td {
+    vertical-align: top;
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--color-row-sep);
+    border-right: 1px solid var(--color-row-sep-light);
+}
+
+.table-name tbody td:last-child {
+    border-right: none;
+}
+
+.table-name tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.table-name tbody td[colspan="6"] {
+    text-align: center;
+    padding: 36px 16px;
+    color: var(--color-text-faint);
+}
+
+.cell-check {
+    width: 44px;
+    text-align: center;
+    padding: 21px 0 12px 0 !important;
+}
+
+.table-name input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--color-primary);
+    cursor: pointer;
+    margin: 0;
+}
+
+.cell-name > div:first-child {
+    min-height: var(--control-height);
+    display: flex;
+    align-items: center;
+}
+
+.cell-name button {
+    height: 30px;
+    padding: 0 6px;
+    background: transparent;
+    border: none;
+    border-radius: 6px;
+    color: var(--color-primary);
+    font-family: inherit;
+    font-size: var(--font-small);
+    font-weight: 500;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.cell-name button:hover {
+    color: var(--color-primary-hover);
+    background-color: var(--color-chip-bg);
+}
+
+.cell-name textarea {
+    display: block;
+    width: 100%;
+    margin-top: 8px;
+    padding: 8px 12px;
+    font-family: inherit;
+    font-size: var(--font-label);
+    color: var(--color-text);
+    background: var(--color-surface);
+    border: 1px solid var(--color-input-border);
+    border-radius: var(--radius-control);
+    resize: vertical;
+    box-sizing: border-box;
+}
+
+.cell-quantity {
+    width: 130px;
+}
+
+.total-quantity {
+    width: 100%;
+    height: var(--control-height);
+    padding: 0 12px;
+    font-family: inherit;
+    font-size: var(--font-body);
+    color: var(--color-text);
+    background: var(--color-surface);
+    border: 1px solid var(--color-input-border);
+    border-radius: var(--radius-control);
+    box-sizing: border-box;
+}
+
+.table-name tbody td:nth-child(4),.table-name tbody td:nth-child(5) {
+    text-align: right;
+    padding-top: 23px;
+}
+
+.table-name tbody td:nth-child(5) {
+    font-weight: 500;
+}
+
+/* คอลัมน์ที่ 6: ปุ่มลบแถว (44x44px) */
+.btn-del {
+    width: 60px;
+    text-align: center;
+    padding: 12px 8px !important;
+}
+
+.btn-del button {
+    width: var(--control-height);
+    height: var(--control-height);
+    padding: 0;
+    background: var(--color-surface);
+    color: var(--color-error-text);
+    border: 1px solid var(--color-error-border);
+    border-radius: var(--radius-control);
+    font-family: inherit;
+    font-size: var(--font-small);
+    font-weight: 500;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-del button:hover {
+    background: var(--color-error-bg);
+}
+
+.table-name tfoot td {
+    background-color: var(--color-table-head);
+    color: var(--color-table-head-text);
+    font-weight: 600;
+    padding: 14px;
+    border-top: 1px solid var(--color-row-sep);
+    text-align: right;
 }

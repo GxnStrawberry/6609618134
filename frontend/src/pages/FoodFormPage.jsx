@@ -18,6 +18,7 @@ import { Link } from 'react-router-dom';
 import './FoodFormPage.css';
 import { getFood, updateFood } from '../api/client';
 import { useParams } from 'react-router-dom';
+import { Navigate } from 'react-router-dom';
 
 
 export default function FoodFormPage({ mode }) {
@@ -57,7 +58,15 @@ export default function FoodFormPage({ mode }) {
         i === index ? {...item , [field] : value } : item
   ));
   }
+
+  const sumtotal = ingredient.reduce(
+    (sum , item) => sum + (parseFloat(item.quantity) || 0 ) * Number(item.costPerUnit), 0 
+  );
     
+  const countSum = ingredient.filter((it) => it.selected).length
+  const deleteCheck = () => 
+    setIngredient ((perv) => perv.filter((it) => !it.selected));
+  
   
 
 
@@ -132,15 +141,25 @@ export default function FoodFormPage({ mode }) {
                     <td>฿ {linetotally.toFixed(2)}</td>
                     <td className='btn-del'><button>ลบ</button></td>
                     
-                  
                   </tr>
                   );
-
                 })
-
               )}
             </tbody>
+            <tfoot className='footer-card'>
+              <tr>
+                <td className='totaly-label' colSpan={4}>ราคารวมต้นทุน</td>
+                <td className='totaly-sum'>฿ {sumtotal.toLocaleString('en-US' , {minimumFractionDigits: 2, maximumFractionDigits: 2})} </td>
+                <td></td>
+              </tr>
+            </tfoot>
+            
           </table>
+          <div>
+          <button className='Add-options' type='button' > + เพิ่มวัตถุดิบ</button>
+          <button className='btn-button' type='button' disabled={countSum === 0} onClick={deleteCheck}>{countSum > 0 ? `ลบที่เลือก (${countSum})`:"ลบที่เลือก "}</button>
+          </div>
+
 
         </section>
       </div>

@@ -14,11 +14,12 @@
  *  - ถ้า API คืน 422 ให้ map err.fields ลงแต่ละช่อง
  */
 import React, { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import './FoodFormPage.css';
-import { getFood, updateFood } from '../api/client';
+import { getFood, updateFood ,  } from '../api/client';
 import { useParams } from 'react-router-dom';
 import { Navigate } from 'react-router-dom';
+import IngredientPickerModal from '../components/IngredientPickerModal.jsx' ; 
 
 
 export default function FoodFormPage({ mode }) {
@@ -28,6 +29,7 @@ export default function FoodFormPage({ mode }) {
   const {id} = useParams() ; 
   const [ingredient , setIngredient] = useState([]) ; 
   const [error , setError] = useState("");
+  const [openModal , setOpenModal] = useState(false) ; 
 
   useEffect (() => {
     if (mode !== 'edit' || !id)
@@ -67,7 +69,21 @@ export default function FoodFormPage({ mode }) {
   const deleteCheck = () => 
     setIngredient ((perv) => perv.filter((it) => !it.selected));
   
-  
+  const addmodal = (e) => {
+    const newRows = e.map((it) => ({
+      ingredientId : it.id ,
+      name : it.name,
+      unit:it.unit,
+      costPerUnit : it.costPerUnit,
+      quantity : "",
+      note : "",
+      selected : false ,
+      isNotOpen : false,
+
+    }));
+    setIngredient([...ingredient, ...newRows])
+    setOpenModal(false);
+  }
 
 
 
@@ -156,13 +172,14 @@ export default function FoodFormPage({ mode }) {
             
           </table>
           <div>
-          <button className='Add-options' type='button' > + เพิ่มวัตถุดิบ</button>
+          <button className='Add-options' type='button' onClick={() => setOpenModal(true)} > + เพิ่มวัตถุดิบ</button>
           <button className='btn-button' type='button' disabled={countSum === 0} onClick={deleteCheck}>{countSum > 0 ? `ลบที่เลือก (${countSum})`:"ลบที่เลือก "}</button>
           </div>
 
 
         </section>
       </div>
+      <IngredientPickerModal open={openModal} onClose = {() => setOpenModal(false)} onConfirm={addmodal}></IngredientPickerModal>
 
     </main>
   );

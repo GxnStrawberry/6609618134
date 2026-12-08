@@ -89,8 +89,10 @@ export default function FoodFormPage({ mode }) {
           <div className='namemath-container'>วัตถุดิบ *</div>
           <p className='math-tiltle'>วัตถุดิบเลือกจากข้อมูลในระบบ ชื่อและต้นทุน/หน่วยจึงแก้ในหน้านี้ไม่ได้ คอลัมน์รวมคำนวณจาก ปริมาณ x ต้นทุน/หน่วย</p>
 
+          
 
-          <table>
+
+          <table className='table-name'>
 
             <thead>
               <tr>
@@ -112,22 +114,23 @@ export default function FoodFormPage({ mode }) {
                   const linetotally = (parseFloat(item.quantity)|| 0) * Number(item.costPerUnit);
                   return(
                     <tr key={item.ingredientId}>
-                    <td>
+
+                    <td className='cell-check'>
                       <input type='checkbox' checked={item.selected} onChange={(e) =>updateRow(index , "selected" , e.target.checked)}></input>
                     </td>
-                    <td>
+                    <td className='cell-name'>
                       <div>{item.name}</div>
                       <button type="button" onClick ={() => updateRow(index, "isNotOpen" , !item.isNotOpen)} >{item.isNotOpen ? "⌄ ซ่อนคำอธิบาย" :"› เพิ่มคำอธิบาย"}</button>
                       {item.isNotOpen && (
                         <textarea rows={2} value={item.note} onChange={(e) => updateRow(index , "note" , e.target.value)}></textarea>
                       )}
                     </td>
-                    <td>
-                      <input type='number' step="any" value={item.quantity} onChange={(e) => updateRow(index , "quantity" , e.target.value) }></input>
+                    <td className='cell-quantity'>
+                      <input className='total-quantity' type='number' step="any" value={item.quantity} onChange={(e) => updateRow(index , "quantity" , e.target.value) }></input>
                     </td>
                     <td>฿ {Number(item.costPerUnit).toFixed(2)}</td>
                     <td>฿ {linetotally.toFixed(2)}</td>
-                    <td><button>ลบ</button></td>
+                    <td className='btn-del'><button>ลบ</button></td>
                     
                   
                   </tr>
@@ -138,6 +141,7 @@ export default function FoodFormPage({ mode }) {
               )}
             </tbody>
           </table>
+
         </section>
       </div>
 

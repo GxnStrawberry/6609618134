@@ -16,7 +16,7 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import './FoodFormPage.css';
-import { getFood } from '../api/client';
+import { getFood, updateFood } from '../api/client';
 import { useParams } from 'react-router-dom';
 
 
@@ -25,19 +25,39 @@ export default function FoodFormPage({ mode }) {
   const [note ,setNote ] = useState("");
   const [loading ,setLoading] = useState(mode === "edit");
   const {id} = useParams() ; 
+  const [ingredient , setIngredient] = useState([]) ; 
+  const [error , setError] = useState("");
 
   useEffect (() => {
-    if (mode === 'edit' && id)
+    if (mode !== 'edit' || !id)
+      return ; 
       setLoading(true);
       getFood(id)
       .then((res) =>{ 
         const food =  res.data; 
         setNamefood(food.name)
         setNote(food.description)
+        setIngredient(
+          (food.ingredients || []).map((item) => ({
+            ...item , 
+            quantity: String(item.quantity),
+            note: item.note || "" , 
+            selected : false , 
+            isNotOpen : false,
+          }))
+        )
       })
       .finally(() => setLoading(false))
-      
+
   }, [mode , id])
+
+  const updateRow = (index , field , value) => {
+    setIngredient((perv) => 
+      perv.map((item , i ) =>
+        i === index ? {...item , [field] : value } : item
+  ));
+  }
+    
   
 
 
@@ -50,9 +70,8 @@ export default function FoodFormPage({ mode }) {
       <p className='Link-back'><Link to='/foods'>← กลับไปรายการอาหาร</Link></p>
       <h1>{mode === 'edit' ? 'แก้ไขอาหาร' : 'เพิ่มอาหาร'}</h1>
       <p>กรอกชื่ออาหารและวัตถุดิบ ช่องที่มี * จำเป็นต้องกรอก</p>
-      <section className='food-card'>
 
-      
+      <section className='food-card'>
       <div  className='namefood-container'>ข้อมูลอาหาร</div>
       <div className='filed-food'>
         <label htmlFor='food-name'>ชื่ออาหาร *</label>
@@ -70,6 +89,55 @@ export default function FoodFormPage({ mode }) {
           <div className='namemath-container'>วัตถุดิบ *</div>
           <p className='math-tiltle'>วัตถุดิบเลือกจากข้อมูลในระบบ ชื่อและต้นทุน/หน่วยจึงแก้ในหน้านี้ไม่ได้ คอลัมน์รวมคำนวณจาก ปริมาณ x ต้นทุน/หน่วย</p>
 
+
+          <table>
+
+            <thead>
+              <tr>
+              <th><input type='checkbox'></input></th>
+              <th>ชื่อวัตถุดิบ</th>
+              <th>ปริมาณ</th>
+              <th>ต้นทุน/หน่วย (บาท)</th>
+              <th>รวม (บาท)</th>
+              <th></th>
+              </tr>
+            </thead>
+            <tbody>
+              {ingredient.length === 0? (
+                <tr>
+                  <td colSpan={6}>ยังไม่มีวัตถุดิบ</td>
+                </tr>
+              ) : (
+                ingredient.map((item , index) => {
+                  const linetotally = (parseFloat(item.quantity)|| 0) * Number(item.costPerUnit);
+                  return(
+                    <tr key={item.ingredientId}>
+                    <td>
+                      <input type='checkbox' checked={item.selected} onChange={(e) =>updateRow(index , "selected" , e.target.checked)}></input>
+                    </td>
+                    <td>
+                      <div>{item.name}</div>
+                      <button type="button" onClick ={() => updateRow(index, "isNotOpen" , !item.isNotOpen)} >{item.isNotOpen ? "⌄ ซ่อนคำอธิบาย" :"› เพิ่มคำอธิบาย"}</button>
+                      {item.isNotOpen && (
+                        <textarea rows={2} value={item.note} onChange={(e) => updateRow(index , "note" , e.target.value)}></textarea>
+                      )}
+                    </td>
+                    <td>
+                      <input type='number' step="any" value={item.quantity} onChange={(e) => updateRow(index , "quantity" , e.target.value) }></input>
+                    </td>
+                    <td>฿ {Number(item.costPerUnit).toFixed(2)}</td>
+                    <td>฿ {linetotally.toFixed(2)}</td>
+                    <td><button>ลบ</button></td>
+                    
+                  
+                  </tr>
+                  );
+
+                })
+
+              )}
+            </tbody>
+          </table>
         </section>
       </div>
 

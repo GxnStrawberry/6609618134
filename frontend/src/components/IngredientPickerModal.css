@@ -98,3 +98,183 @@
 .chosenest{
     color: var(--color-text-muted);
 }
+.chip-list{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 8px;
+}
+.filed-group input[type="text"]{
+    width: 100%;
+    height: var(--control-height, 42px);
+    padding: 0 14px;
+    font-size: var(--font-body);
+    color: var(--color-text);
+    background: var(--color-surface);
+    border: 1px solid var(--color-input-border);
+    border-radius: var(--radius-control);
+}
+.filed-group input[type="text"]:disabled {
+    background: var(--color-row-zebra);
+    color: var(--color-text-faint);
+    cursor: not-allowed;
+}
+.filed-group input[type="text"]:focus{
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: var(--color-focus-ring);
+} 
+.excel-modal {
+    height: 264px;
+    overflow-y: auto;
+    border: 1px solid var(--color-table-border);
+    border-radius: var(--radius-control);
+    background: var(--color-surface);
+}
+.excel-modal table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--font-body) ;
+
+}
+.excel-modal thead th{
+    position: sticky;
+    top: 0;
+    background: var(--color-row-zebra);
+    color: var(--color-text);
+    font-weight: 600;
+    text-align: left;
+    z-index: 1;
+    border-bottom: 1px solid var(--color-table-border);
+}
+.excel-modal thead th:first-child {
+    width: 48px;
+    text-align: center;
+    border-right: 1px solid var(--color-table-border);
+}
+
+.excel-modal thead th:nth-child(2) {
+    border-right: 1px solid var(--color-table-border);
+}
+
+.excel-modal thead th:last-child {
+    width: 160px;
+    text-align: right;
+}
+
+.excel-modal tbody tr {
+    cursor: pointer;
+    border-bottom: 1px solid var(--color-row-sep-light);
+}
+
+.excel-modal tbody tr:hover {
+    background: var(--color-row-zebra);
+}
+
+.excel-modal tbody tr.row-selectd {
+    background: var(--color-row-selected);
+}
+
+.excel-modal tbody td {
+    padding: 12px 14px;
+}
+
+.check-modal {
+    text-align: center;
+}
+
+.check-modal input[type='checkbox'],.excel-modal thead input[type='checkbox'] {
+    width: 17px;
+    height: 17px;
+    accent-color: var(--color-primary);
+}
+
+.modal-price {
+    text-align: right;
+    color: var(--color-text-muted);
+}
+
+.empty-modal {
+    height: 215px;
+    text-align: center;
+    vertical-align: middle;
+    cursor: default;
+}
+
+.modal-empty-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+
+.tiltle-empty {
+    font-size: var(--font-body, 16px);
+    font-weight: 600;
+    color: var(--color-text);
+}
+
+.tilte-empty {
+    font-size: var(--font-small, 14px);
+    color: var(--color-text-muted);
+}
+.modal-card > .modal-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 14px;
+    border-top: 1px solid var(--color-border);
+}
+
+.modal-footer .modal-footer {
+    display: flex;
+    gap: 12px;
+}
+
+.modal-count {
+    font-size: var(--font-label, 15px);
+    color: var(--color-text-muted);
+}
+
+.btn-cacel {
+    height: var(--control-height, 42px);
+    padding: 0 20px;
+    background: var(--color-surface);
+    color: var(--color-text);
+    border: 1px solid var(--color-input-border);
+    border-radius: var(--radius-control, 8px);
+    font-family: inherit;
+    font-size: var(--font-body, 16px);
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.btn-cacel:hover {
+    background: var(--color-row-zebra);
+}
+
+.btn-submit {
+    height: var(--control-height, 42px);
+    padding: 0 20px;
+    background: var(--color-primary);
+    color: var(--color-on-primary, #ffffff);
+    border: 1px solid var(--color-primary);
+    border-radius: var(--radius-control, 8px);
+    font-family: inherit;
+    font-size: var(--font-body, 16px);
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.btn-submit:hover:not(:disabled) {
+    background: var(--color-primary-hover);
+}
+
+.btn-submit:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    background: var(--color-row-zebra);
+    border-color: var(--color-input-border);
+    color: var(--color-text-faint);
+}

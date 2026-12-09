@@ -125,3 +125,83 @@
 .sum-total{
     align-items: center;
 }
+.delete-card {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(27, 31, 30, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 1000;
+}
+.delete-box {
+    width: 100%;
+    max-width: 440px;
+    background-color: var(--color-surface);
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 12px 32px rgba(27, 31, 30, 0.2);
+    font-family: var(--font-family);
+    color: var(--color-text);
+    box-sizing: border-box;
+}
+.delete-box h3 {
+    margin: 0 0 8px;
+    font-size: var(--font-h2, 20px);
+    font-weight: 600;
+    color: var(--color-text);
+}
+.delete-box p {
+    margin: 0 0 22px;
+    font-size: var(--font-body, 16px);
+    color: var(--color-text-muted);
+    line-height: 1.5;
+}
+
+.delete-box p strong {
+    color: var(--color-text);
+}
+.delete-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+}
+.delete-actions .btn-cancel {
+    height: var(--control-height, 42px);
+    padding: 0 20px;
+    background-color: var(--color-surface, #ffffff);
+    color: var(--color-text, #1b1f1e);
+    border: 1px solid var(--color-input-border, #d5dcd9);
+    border-radius: var(--radius-control, 8px);
+    font-family: inherit;
+    font-size: var(--font-body, 16px);
+    font-weight: 500;
+    cursor: pointer;
+}
+.delete-actions .btn-cancel:hover:not(:disabled) {
+    background-color: var(--color-row-zebra, #f5f7f6);
+}
+
+.delete-actions .btn-confirm {
+    height: var(--control-height, 42px);
+    padding: 0 20px;
+    background-color: var(--color-error-text, #c62828);
+    color: #ffffff;
+    border: 1px solid var(--color-error-text, #c62828);
+    border-radius: var(--radius-control, 8px);
+    font-family: inherit;
+    font-size: var(--font-body, 16px);
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.delete-actions .btn-confirm:hover:not(:disabled) {
+    opacity: 0.9;
+}
+
+.delete-actions .btn-cancel:disabled .delete-actions .btn-confirm:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}

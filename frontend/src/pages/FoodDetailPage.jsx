@@ -22,7 +22,8 @@ export default function FoodDetailPage() {
   const [loading , setLoading] = useState(true);
   const [error , setError] = useState(false);
   const navigate = useNavigate();
-  const [deleteFood , setDeleteFood] = useState(false);
+  const [deleteing , setDeleteing] = useState(false);
+  const [openReady,setOpenReady] = useState(false);
 
   useEffect (() => {
     getFood(id)
@@ -37,6 +38,17 @@ export default function FoodDetailPage() {
   if (error){
     return
   }
+
+  const handleDelete = async () => {
+    setDeleteing(true);
+    try {
+      await deleteFood(id);
+      navigate('/foods')
+    }catch (err){
+      setDeleteing(false)
+      setOpenReady(false)
+    }
+  };
   
 
   return (
@@ -52,7 +64,7 @@ export default function FoodDetailPage() {
           <p>{food.description}</p>
         </div>
         <div className='food-action'>
-          <button className='btn-delet' >ลบ</button>
+          <button className='btn-delet' type='button' onClick={() =>setOpenReady(true)}>ลบ</button>
           <button className='btn-edit' onClick={() => navigate(`/foods/${food.id}/edit`)} >แก้ไข</button>
         </div>
       </div>
@@ -92,9 +104,18 @@ export default function FoodDetailPage() {
 
       
     </section>
-
-
-
+    {openReady && (
+      <div className='delete-card' role='dialog' aria-modal = "true" onClick={() => !deleteing && setOpenReady(false)}>
+        <div className='delete-box' onClick={(e) => e.stopPropagation()}>
+          <h3>ยืนยันที่จะลบ</h3>
+          <p>ตุณต้องการลบเมนู<strong>"{food.name}"</strong>ใช่หรือไม่ ?</p>
+          <div className='delete-actions'>
+            <button className="btn-cancel" type='button' disabled={deleteing} onClick={() => setOpenReady(false)}>ยกเลิก</button>
+            <button className='btn-confirm' type='button' disabled={deleteing} onClick={handleDelete}>{deleteing ? "กำลังลบ...": "ยืนยันการลบ"}</button>
+          </div>
+        </div>
+      </div>
+    )}
 
     </main>
   );

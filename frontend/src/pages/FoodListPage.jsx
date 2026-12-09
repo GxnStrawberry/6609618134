@@ -19,10 +19,16 @@ export default function FoodListPage() {
   const [search , setSearch] = useState("")
   const navigate = useNavigate();
   const [debounce , setDebounce] = useState("") ; 
+  const [page ,setPage] = useState(1); 
+  const [total , setTotal] = useState(0);
+  const pageSize = 5 ; 
 
 
   useEffect(() => {
-    const time = setTimeout(() => setDebounce(search.trim()), 300)
+    const time = setTimeout(() => {
+      setDebounce(search.trim())
+      setPage(1)
+    }, 300)
     return () => clearTimeout(time)
   }, [search]);
 
@@ -30,16 +36,18 @@ export default function FoodListPage() {
     let cancel = false ; 
     setLoading(true) ; 
 
-    listFoods({ q: debounce , page: 1, pageSize: 10 })
+    listFoods({ q: debounce , page , pageSize })
       .then((res) => {
         if (!cancel)
           setRows(res.data);
+          const totalItems = res.meta?.total ?? res.total ?? (res.data?.length || 0);
+          setTotal(totalItems);
       })
       .finally(() => {
         if (!cancel)
           setLoading(false)});
     return () => {cancel = true}
-  }, [debounce]);
+  }, [debounce , page]);
 
 
   
@@ -48,6 +56,8 @@ export default function FoodListPage() {
     setSearch(e.target.value)
     };
 
+
+  const totalPages = Math.max(1 , Math.ceil(total/pageSize)) 
 
   
   
@@ -97,6 +107,10 @@ export default function FoodListPage() {
         </table>
         <div className='table-footer'>
           <span>แสดง {rows.length} รายการ</span>
+          <div className='pagination-btn'>
+          <button className='btn-page' type='button' disabled={page <= 1 || loading} onClick={() => setPage((p) => Math.max(1, p-1))}>ก่อนหน้า</button>
+          <button className='btn-page' type='button' disabled={page >= totalPages || loading} onClick={() => setPage((p) => p+1)}>ถัดไป</button>
+          </div>
 
         </div>
       </div>

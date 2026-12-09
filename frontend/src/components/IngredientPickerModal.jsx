@@ -71,12 +71,13 @@ export default function IngredientPickerModal({ open, onClose, onConfirm }) {
       if(next[item.id]){
         delete next[item.id];
       } else {
-        next[item.id] = iem ;
+        next[item.id] = item ;
       }
       return next ; 
     })
 
   }
+  const Listpicked = Object.values(picked);
   
 
 
@@ -153,6 +154,15 @@ export default function IngredientPickerModal({ open, onClose, onConfirm }) {
                 </tbody>
               </table>
               
+
+            </div>
+
+          </div>
+          <div className='modal-footer'>
+            <span className='modal-count'>เลือก {Listpicked.length} รายการ</span>
+            <div className='modal-footer'>
+              <button className='btn-cacel' type='button' onClick={onClose}>ยกลิก</button>
+              <button className='btn-submit' type='buton' disabled={Listpicked.length === 0} onClick={() => onConfirm(Listpicked)}>เพิ่มวัตถุดิบที่เลือก</button>
 
             </div>
 

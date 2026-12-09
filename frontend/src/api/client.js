@@ -52,7 +52,7 @@ export const createFood = (body) => request('/foods', { method: 'POST', body });
 // 4. ฟอร์มตอนแก้ไข
 export const updateFood = (id, body) => request(`/foods/${id}`, { method: 'PUT', body });
 
-// 5. ปุ่มยืนยันการลบในหน้ารายละเอียด
+// 5. ปุ่มยืนยันการลบในหน้ารายละเอียดฟ
 export const deleteFood = (id) => request(`/foods/${id}`, { method: 'DELETE' });
 
 // 6. modal เลือกวัตถุดิบ ต้องส่ง categories เสมอ

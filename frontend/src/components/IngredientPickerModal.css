@@ -22,3 +22,79 @@
     font-family: var(--font-family);
     color: var(--color-text);
 }
+.head-modal {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+}
+.head-modal h2 {
+    margin: 0 0 4px 0;
+    font-size: var(--font-h2 , 20px);
+    font-weight: 600;
+}
+.head-modal p {
+    margin: 0;
+    font-size: var(--font-smll , 14px);
+    color: var(--color-text-muted);
+}
+.modal-body {
+    display: flex;
+    flex-direction: column;
+    gap: 16px ; 
+}
+.field-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+.field-group > label {
+    font-size: var(--font-label, 15px);
+    font-weight: 600;
+}
+
+.field-group > label span {
+    font-weight: 400;
+    color: var(--color-text-muted);
+}
+.chip-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.chip {
+    height: 40px;
+    padding: 0 18px;
+    border-radius: 999px;
+    border: 1px solid var(--color-input-border);
+    background: var(--color-surface);
+    color: var(--color-text);
+    font-size: var(--font-label, 15px);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    user-select: none;
+}
+
+.chip input[type='checkbox'] {
+    width: 16px;
+    height: 16px;
+    accent-color: var(--color-primary);
+    cursor: pointer;
+}
+
+.chip:hover {
+    background: var(--color-row-zebra);
+}
+
+.chip-on {
+    background: var(--color-chip-bg);
+    color: var(--color-chip-text);
+    border-color: var(--color-primary);
+    font-weight: 500;
+}
+.chosenest{
+    color: var(--color-text-muted);
+}

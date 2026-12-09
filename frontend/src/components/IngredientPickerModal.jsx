@@ -11,12 +11,15 @@
  *  - ปุ่มเพิ่มวัตถุดิบที่เลือก ปิดไว้เมื่อยังไม่ติ๊ก
  *  - ส่งรายการที่เลือกกลับไปเป็นแถวในตารางของหน้าฟอร์ม
  */
+import './IngredientPickerModal.css' ;
 export default function IngredientPickerModal({ open, onClose, onConfirm }) {
   if (!open) return null;
   return (
-    <div role="dialog" aria-modal="true">
+    <div className="dialog-card" role="dialog" aria-modal="true" >
+      <div className="modal-card" role="dialog" aria-modal="true" onClick={(e) => e.stopPropagation}>
       <p>ยังไม่ได้ทำ — ดูรายการงานในคอมเมนต์หัวไฟล์</p>
       <button onClick={onClose}>ปิด</button>
+      </div>
     </div>
   );
 }

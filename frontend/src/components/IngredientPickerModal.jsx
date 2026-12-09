@@ -29,6 +29,7 @@ export default function IngredientPickerModal({ open, onClose, onConfirm }) {
     setSearch("");
     setSelectcheck([]);
     setItems([]);
+    setPicked({});
     listIngredientCategories()
       .then((res) => setCategories(res.data.filter((c) => c.id !== "dry")))
       .catch(() => setCategories([]));

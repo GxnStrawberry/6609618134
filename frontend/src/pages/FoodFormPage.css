@@ -55,7 +55,7 @@
     overflow: hidden;
     font-size: var(--font-body);
 }
-.table-name thead,th{
+.table-name thead th{
     background-color: var(--color-table-head);
     color: var(--card-table-head-text);
     font-size: var(--font-label);
@@ -233,4 +233,103 @@
     padding: 14px;
     border-top: 1px solid var(--color-row-sep);
     text-align: right;
+}
+.form-math > div:last-child {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 16px;
+}
+.Add-options {
+    height: var(--control-height, 42px);
+    padding: 0 18px;
+    background-color: var(--color-surface, #ffffff);
+    color: var(--color-primary);
+    border: 1px solid var(--color-primary);
+    border-radius: var(--radius-control, 8px);
+    font-family: inherit;
+    font-size: var(--font-body, 16px);
+    font-weight: 500;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+.Add-options:hover {
+    background-color: var(--color-row-selected, #e6f2ef);
+}
+.btn-button {
+    height: var(--control-height, 42px);
+    padding: 0 18px;
+    background-color: var(--color-surface, #ffffff);
+    color: var(--color-error-text, #c62828);
+    border: 1px solid var(--color-error-border, #e57373);
+    border-radius: var(--radius-control, 8px);
+    font-family: inherit;
+    font-size: var(--font-body, 16px);
+    font-weight: 500;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+}
+
+.btn-button:hover:not(:disabled) {
+    background-color: var(--color-error-bg, #ffebee);
+}
+
+.btn-button:disabled {
+    background-color: var(--color-row-zebra, #f5f7f6);
+    color: var(--color-text-faint, #9aa3a0);
+    border-color: var(--color-input-border, #d5dcd9);
+    cursor: not-allowed;
+}
+.cancle-btn {
+    height: var(--control-height, 42px);
+    padding: 0 22px;
+    background-color: var(--color-surface, #ffffff);
+    color: var(--color-text, #1b1f1e);
+    border: 1px solid var(--color-input-border, #d5dcd9);
+    border-radius: var(--radius-control, 8px);
+    font-family: inherit;
+    font-size: var(--font-body, 16px);
+    font-weight: 500;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.cancle-btn:hover {
+    background-color: var(--color-row-zebra, #f5f7f6);
+}
+.save-Menu {
+    height: var(--control-height, 42px);
+    padding: 0 24px;
+    background-color: var(--color-primary);
+    color: var(--color-on-primary, #ffffff);
+    border: 1px solid var(--color-primary);
+    border-radius: var(--radius-control, 8px);
+    font-family: inherit;
+    font-size: var(--font-body, 16px);
+    font-weight: 500;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.save-Menu:hover:not(:disabled) {
+    background-color: var(--color-primary-hover);
+}
+
+.save-Menu:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+.btn-action{
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+    margin-top: 20px;
 }

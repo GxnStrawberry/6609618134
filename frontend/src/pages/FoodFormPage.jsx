@@ -180,6 +180,10 @@ export default function FoodFormPage({ mode }) {
         </section>
       </div>
       <IngredientPickerModal open={openModal} onClose = {() => setOpenModal(false)} onConfirm={addmodal}></IngredientPickerModal>
+      <div className='btn-action'>
+        <button className='cancle-btn' type='button'>ยกเลิก</button>
+        <button className='save-Menu' type='button'>บันทึกอาหาร</button>
+      </div>
 
     </main>
   );

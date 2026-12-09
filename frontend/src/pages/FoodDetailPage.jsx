@@ -50,7 +50,7 @@ export default function FoodDetailPage() {
         </div>
         <div className='food-action'>
           <button className='btn-delet' >ลบ</button>
-          <button className='btn-edit' >แก้ไข</button>
+          <button className='btn-edit' onClick={() => navigate(`/foods/${food.id}/edit`)} >แก้ไข</button>
         </div>
       </div>
 

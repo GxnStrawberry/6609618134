@@ -16,7 +16,7 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import './FoodFormPage.css';
-import { getFood, updateFood ,  } from '../api/client';
+import { getFood, updateFood , createFood , ApiError } from '../api/client';
 import { useParams } from 'react-router-dom';
 import { Navigate } from 'react-router-dom';
 import IngredientPickerModal from '../components/IngredientPickerModal.jsx' ; 
@@ -30,6 +30,8 @@ export default function FoodFormPage({ mode }) {
   const [ingredient , setIngredient] = useState([]) ; 
   const [error , setError] = useState("");
   const [openModal , setOpenModal] = useState(false) ; 
+  const [save , setSave] = useState(false) ;
+  const navigate = useNavigate();
 
   useEffect (() => {
     if (mode !== 'edit' || !id)
@@ -85,7 +87,48 @@ export default function FoodFormPage({ mode }) {
     setOpenModal(false);
   }
 
+  const handleSave = async () => {
+    const err = {}; 
+    if (!namefood.trim())
+      err.name = "กรุณากรอกชื่ออาหาร"
+    if (ingredient.length === 0)
+      err.ingredients = "กรุณาเพิ่มวัตถุดิบอย่างน้อย 1 รายการ"
+    if (ingredient.some((it) => !(parseFloat(it.quantity)> 0 ))){
+      err.ingredients = "กรุณาระบุปริมาณวัตถุดิบทุกรายการให้มากกว่า 0" ;
 
+    }
+    if (Object.keys(err).length > 0)
+      return setError(err) ; 
+    setError({});
+    setSave(true);
+    const body = {
+      name : namefood.trim(),
+      description : note.trim() , 
+      ingredients : ingredient.map((it) => ({
+        ingredientId : it.ingredientId , 
+        quantity : parseFloat(it.quantity),
+        note : it.note.trim(),
+      })),
+    }
+    try {
+      const res = mode === "edit" ? await updateFood(id , body) : await createFood(body);
+      navigate(`/foods/${res?.data?.id || id}`)
+    } catch (e){
+      setError(e.status === 422 ? e.fields : {form : e.message})
+    }finally {
+      setSave(false);
+    }
+  }
+
+  const deleteRows = (index) => {
+    setIngredient((prev) => prev.filter((_ , i)=> i !== index))
+  } ; 
+
+  const selectAll = ingredient.length > 0 && ingredient.every((it) => it.selected) ; 
+
+  const selectAlltoggle = (checked) => {
+    setIngredient((prev) => prev.map((it) => ({...it , selected : checked})))
+  };
 
 
 
@@ -121,7 +164,7 @@ export default function FoodFormPage({ mode }) {
 
             <thead>
               <tr>
-              <th><input type='checkbox'></input></th>
+              <th><input type='checkbox' disabled={ingredient.length === 0} checked={selectAll} onChange={(e) =>selectAlltoggle(e.target.checked)}></input></th>
               <th>ชื่อวัตถุดิบ</th>
               <th>ปริมาณ</th>
               <th>ต้นทุน/หน่วย (บาท)</th>
@@ -155,7 +198,7 @@ export default function FoodFormPage({ mode }) {
                     </td>
                     <td>฿ {Number(item.costPerUnit).toFixed(2)}</td>
                     <td>฿ {linetotally.toFixed(2)}</td>
-                    <td className='btn-del'><button>ลบ</button></td>
+                    <td className='btn-del'><button type='button' onClick={() => deleteRows(index)}>ลบ</button></td>
                     
                   </tr>
                   );
@@ -181,8 +224,8 @@ export default function FoodFormPage({ mode }) {
       </div>
       <IngredientPickerModal open={openModal} onClose = {() => setOpenModal(false)} onConfirm={addmodal}></IngredientPickerModal>
       <div className='btn-action'>
-        <button className='cancle-btn' type='button'>ยกเลิก</button>
-        <button className='save-Menu' type='button'>บันทึกอาหาร</button>
+        <button className='cancle-btn' type='button' disabled={save} onClick={() => navigate(mode === 'edit' ? `/foods/${id}` : '/foods')}>ยกเลิก</button>
+        <button className='save-Menu' type='button' disabled={save} onClick={handleSave}>บันทึกอาหาร</button>
       </div>
 
     </main>

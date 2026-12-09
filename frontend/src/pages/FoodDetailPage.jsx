@@ -14,6 +14,7 @@ import { getFood } from '../api/client';
 import { Link } from 'react-router-dom';
 import { useNavigate } from 'react-router-dom';
 import './FoodDetailPage.css';
+import { deleteFood } from '../api/client';
 
 export default function FoodDetailPage() {
   const {id} = useParams() ; 
@@ -21,6 +22,7 @@ export default function FoodDetailPage() {
   const [loading , setLoading] = useState(true);
   const [error , setError] = useState(false);
   const navigate = useNavigate();
+  const [deleteFood , setDeleteFood] = useState(false);
 
   useEffect (() => {
     getFood(id)
@@ -35,6 +37,7 @@ export default function FoodDetailPage() {
   if (error){
     return
   }
+  
 
   return (
     <main className='main-container' style={{ padding: 32 }}>
@@ -66,7 +69,7 @@ export default function FoodDetailPage() {
         </thead>
         <tbody>
           {food.ingredients.map((ing) => (
-            <tr key={ing.ingredients}>
+            <tr key={ing.ingredientsId}>
               <td >
                 <div>{ing.name}</div>
                 {ing.note && <div>{ing.note}</div>}

@@ -92,7 +92,7 @@ export default function IngredientPickerModal({ open, onClose, onConfirm }) {
             <h2>เลือกวัตถุดิบ</h2>
             <p>เลือกหมวดหมู่ก่อน แล้วติ๊กวัตถุดิบที่ต้องการเพิ่มเข้าตาราง</p>
           </div>
-          <button className='moal-close' onClick={onClose}>x</button>
+          <button className='moal-close' onClick={onClose}>X</button>
         </div>
           
 
@@ -163,8 +163,8 @@ export default function IngredientPickerModal({ open, onClose, onConfirm }) {
           <div className='modal-footer'>
             <span className='modal-count'>เลือก {Listpicked.length} รายการ</span>
             <div className='modal-footer'>
-              <button className='btn-cacel' type='button' onClick={onClose}>ยกลิก</button>
-              <button className='btn-submit' type='buton' disabled={Listpicked.length === 0} onClick={() => onConfirm(Listpicked)}>เพิ่มวัตถุดิบที่เลือก</button>
+              <button className='btn-cacel' type='button' onClick={onClose}>ยกเลิก</button>
+              <button className='btn-submit' type='button' disabled={Listpicked.length === 0} onClick={() => onConfirm(Listpicked)}>เพิ่มวัตถุดิบที่เลือก</button>
 
             </div>
 

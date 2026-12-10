@@ -237,7 +237,14 @@ export default function FoodFormPage({ mode }) {
             <tbody>
               {ingredient.length === 0? (
                 <tr>
-                  <td colSpan={6}>ยังไม่มีวัตถุดิบ</td>
+                  <td className='empty-trash' colSpan={6}>
+                    <div className='empty-container'>
+                      <svg width='36' height='36'viewBox='0 0 24 24' fill='none' stroke='currentColor' strokeWidth='1.75' strokeLinecap='round' strokeLinejoin='round' > <path d='M9 3h6v3H9z' /> <path d='M4 6h16' /> <path d='M6 6l1 14h10l1-14' /> </svg>
+                      <p className='title-label'>ยังไม่มีวัตถุดิบ</p>
+                      <p className='title-empty'>เลือกวัตถุดิบจากระบบเพื่อระบุส่วนประกอบของอาหารนี้</p>
+                      <button className='Add-opion' type='button' onClick={() => setOpenModal(true)}>+ เพิ่มวัตถุดิบ</button>
+                    </div>
+                  </td>
                 </tr>
               ) : (
                 ingredient.map((item , index) => {
@@ -263,13 +270,14 @@ export default function FoodFormPage({ mode }) {
                     </td>
                     <td>฿ {Number(item.costPerUnit).toFixed(2)}</td>
                     <td>฿ {linetotally.toFixed(2)}</td>
-                    <td className='btn-del'><button type='button' onClick={() => deleteRows(index)}>ลบ</button></td>
+                    <td className='btn-del'><button type='button' onClick={() => deleteRows(index)}><svg width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='currentColor' strokeWidth='2' strokeLinecap='round' strokeLinejoin='round'> <path d='M3 6h18' /> <path d='M8 6V4h8v2' /> <path d='M19 6l-1 14H6L5 6' /> <path d='M10 11v6' /> <path d='M14 11v6' /> </svg></button></td>
                     
                   </tr>
                   );
                 })
               )}
             </tbody>
+            {ingredient.length > 0 && (
             <tfoot className='footer-card'>
               <tr>
                 <td className='totaly-label' colSpan={4}>ราคารวมต้นทุน</td>
@@ -277,6 +285,7 @@ export default function FoodFormPage({ mode }) {
                 <td></td>
               </tr>
             </tfoot>
+            )}
             
           </table>
           <div>

@@ -133,6 +133,7 @@ export default function IngredientPickerModal({ open, onClose, onConfirm }) {
                     <tr>
                       <td className="empty-modal" colSpan={3}>
                         <div className='modal-empty-box'>
+                          <svg width='36' height='36'viewBox='0 0 24 24' fill='none' stroke='currentColor' strokeWidth='1.75' strokeLinecap='round' strokeLinejoin='round' > <path d='M9 3h6v3H9z' /> <path d='M4 6h16' /> <path d='M6 6l1 14h10l1-14' /> </svg>
                           <div className='tiltle-empty'>เลือกหมวดหมู่ก่อน</div>
                           <div className='tilte-empty'>เลือกหมวดหมู่ด้านบนเพื่อดูรายการวัตถุดิบ</div>
                         </div>

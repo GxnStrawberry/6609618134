@@ -125,3 +125,11 @@
     opacity: 0.65;
     cursor: not-allowed;
 }
+.empty-food{
+    text-align: center;
+    color: var(--color-text-muted);
+
+}
+.empty-food b {
+  color: var(--color-text, #1b1f1e);
+}

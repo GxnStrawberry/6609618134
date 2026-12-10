@@ -89,7 +89,7 @@ export default function FoodListPage() {
                 <tr><td className="empty-state" colSpan={4}>กำลังโหลด...</td></tr>
               ) : rows.length === 0 ? (
                 <tr>
-                  <td className='empty-food'>
+                  <td className='empty-food' colSpan={4}>
                     <b>ไม่พบอาหารที่ตรงเงื่อนไข</b><br/>ลองเปลี่ยนคำค้นหา
                   </td>
                 </tr>

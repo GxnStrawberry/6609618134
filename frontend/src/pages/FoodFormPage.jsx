@@ -28,10 +28,11 @@ export default function FoodFormPage({ mode }) {
   const [loading ,setLoading] = useState(mode === "edit");
   const {id} = useParams() ; 
   const [ingredient , setIngredient] = useState([]) ; 
-  const [error , setError] = useState("");
+  const [error , setError] = useState({});
   const [openModal , setOpenModal] = useState(false) ; 
   const [save , setSave] = useState(false) ;
   const navigate = useNavigate();
+
 
   useEffect (() => {
     if (mode !== 'edit' || !id)
@@ -41,7 +42,7 @@ export default function FoodFormPage({ mode }) {
       .then((res) =>{ 
         const food =  res.data; 
         setNamefood(food.name)
-        setNote(food.description)
+        setNote(food.description || "")
         setIngredient(
           (food.ingredients || []).map((item) => ({
             ...item , 
@@ -86,19 +87,73 @@ export default function FoodFormPage({ mode }) {
     setIngredient([...ingredient, ...newRows])
     setOpenModal(false);
   }
+  const handleError = (e) => {
+    if (e.status === 422 && e.fields){
+      const apiError = {};
+      Object.entries(e.fields).forEach(([key , msg]) => {
+        const match = key.match(/^ingredients\[(\d+)\]\.quantity$/);
+        if (match){
+          apiError[Number(match[1])] = msg
+        }
+      })
+      const sumLable = [] ;
+      if (e.fields.name) 
+        sumLable.push ("ชื่ออาหาร")
+      if (e.fields.ingredients || Object.keys(apiError).length > 0){
+        sumLable.push("วัตถุดิบ")
+      }
+      setError({
+        ...e.fields, 
+        rowErrors : apiError,
+        summary : sumLable.length > 0
+          ? `กรุณากรอกข้อมูลที่จำเป็นให้ครบ: ${sumLable.join(", ")}`
+          : e.message || "ข้อมูลไม่ถูกต้อง กรุณาตรวจสอบอีกครั้ง",
+      })
+    }else {
+      setError({summary:e.message || "เกิดข้อผิดพลาดในการบันทึกข้อมูล"})
+    }
+  }
+
 
   const handleSave = async () => {
     const err = {}; 
-    if (!namefood.trim())
+    const rowErrors = {} ; 
+    const sumLable = []
+    
+    if (!namefood.trim()){
       err.name = "กรุณากรอกชื่ออาหาร"
-    if (ingredient.length === 0)
-      err.ingredients = "กรุณาเพิ่มวัตถุดิบอย่างน้อย 1 รายการ"
-    if (ingredient.some((it) => !(parseFloat(it.quantity)> 0 ))){
-      err.ingredients = "กรุณาระบุปริมาณวัตถุดิบทุกรายการให้มากกว่า 0" ;
-
+      sumLable.push("ชื่ออาหาร")
     }
-    if (Object.keys(err).length > 0)
-      return setError(err) ; 
+    if (ingredient.length === 0){
+      err.ingredients = "กรุณาเพิ่มวัตถุดิบอย่างน้อย 1 รายการ"
+      sumLable.push("วัตถุดิบ")
+    }else {
+      let haveQty = false ; 
+      ingredient.forEach((it , idx) =>{
+        const raw = String(it.quantity).trim() ; 
+        const num = parseFloat(raw);
+        if (!raw){
+          rowErrors[idx] = "กรุณากรอกปริมาณ" ; 
+          haveQty = true ; 
+        } else if (isNaN(num) || num <= 0){
+          rowErrors[idx] = "ปริมาณต้องมากกว่า 0"
+          haveQty = true ;
+        }
+      })
+      if (haveQty){
+        err.rowErrors = rowErrors ; 
+        sumLable.push("วัตถุดิบ")
+
+      }
+    
+    
+      
+    }
+    if (Object.keys(err).length > 0){
+      err.summary = `กรุณากรอกข้อมูลที่จำเป็นให้ครบ: ${sumLable.join(", ")}`
+      return setError(err) ;
+    }
+       
     setError({});
     setSave(true);
     const body = {
@@ -114,7 +169,7 @@ export default function FoodFormPage({ mode }) {
       const res = mode === "edit" ? await updateFood(id , body) : await createFood(body);
       navigate(`/foods/${res?.data?.id || id}`)
     } catch (e){
-      setError(e.status === 422 ? e.fields : {form : e.message})
+      handleError(e);
     }finally {
       setSave(false);
     }
@@ -133,17 +188,24 @@ export default function FoodFormPage({ mode }) {
 
 
 
+
   return (
     <main className='form-page' >
       <p className='Link-back'><Link to='/foods'>← กลับไปรายการอาหาร</Link></p>
       <h1>{mode === 'edit' ? 'แก้ไขอาหาร' : 'เพิ่มอาหาร'}</h1>
       <p>กรอกชื่ออาหารและวัตถุดิบ ช่องที่มี * จำเป็นต้องกรอก</p>
+      {error.summary && (
+        <div className='error-banner' role='alt'>{error.summary}</div>
+      )}
 
       <section className='food-card'>
       <div  className='namefood-container'>ข้อมูลอาหาร</div>
       <div className='filed-food'>
         <label htmlFor='food-name'>ชื่ออาหาร *</label>
-        <input className="inputfood-name"  type='text' placeholder='เช่น ข้าวผัดกะเพราไก่' value={namefood} onChange={(e) => setNamefood(e.target.value)}></input>
+        <input className={`inputfood-name ${error.name ? 'input-error' : ''}` } type='text' placeholder='เช่น ข้าวผัดกะเพราไก่' value={namefood} onChange={(e) => setNamefood(e.target.value)}></input>
+        {error.name && 
+        <p className='error-inputfood-name'>{error.name}</p>
+        }
       </div>
       
       <div className='tiltle-container'>
@@ -194,7 +256,10 @@ export default function FoodFormPage({ mode }) {
                       )}
                     </td>
                     <td className='cell-quantity'>
-                      <input className='total-quantity' type='number' step="any" value={item.quantity} onChange={(e) => updateRow(index , "quantity" , e.target.value) }></input>
+                      <input className={`total-quantity ${error.rowErrors?.[index] ? 'input-error' : ''}`} type='number' step="any" value={item.quantity} onChange={(e) => updateRow(index , "quantity" , e.target.value) }></input>
+                      {error.rowErrors?.[index] && (
+                        <p className='error-row'>{error.rowErrors[index]}</p>
+                      )}
                     </td>
                     <td>฿ {Number(item.costPerUnit).toFixed(2)}</td>
                     <td>฿ {linetotally.toFixed(2)}</td>

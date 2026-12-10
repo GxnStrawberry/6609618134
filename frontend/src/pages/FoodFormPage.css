@@ -333,3 +333,32 @@
     gap: 12px;
     margin-top: 20px;
 }
+
+.error-banner {
+    background-color: var(--color-error-bg);
+    border: 1px solid var(--color-error-border);
+    color: var(--color-error-text);
+    padding: 14px 18px;
+    border-radius: var(--radius-card);
+    font-size: var(--font-label);
+    font-weight: 500;
+    margin-bottom: var(--section-gap);
+}
+
+.input-error {
+    border-color: var(--color-error-border) !important;
+    outline-color: var(--color-error-border);
+}
+
+.error-inputfood-name,.field-error {
+    color: var(--color-error-text);
+    font-size: var(--font-small);
+    margin: var(--field-gap) 0 0;
+    line-height: 1.4;
+}
+.error-row{
+    color: var(--color-error-text);
+}
+.math-tiltle{
+    color: var(--color-text-muted);
+}

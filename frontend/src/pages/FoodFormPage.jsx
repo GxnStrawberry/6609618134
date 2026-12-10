@@ -198,7 +198,7 @@ export default function FoodFormPage({ mode }) {
         <div className='error-banner' role='alt'>{error.summary}</div>
       )}
 
-      <section className='food-card'>
+      <section className='food-container'>
       <div  className='namefood-container'>ข้อมูลอาหาร</div>
       <div className='filed-food'>
         <label htmlFor='food-name'>ชื่ออาหาร *</label>

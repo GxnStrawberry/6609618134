@@ -2,7 +2,7 @@ import { Routes, Route, Navigate } from 'react-router-dom';
 import FoodListPage from './pages/FoodListPage.jsx';
 import FoodFormPage from './pages/FoodFormPage.jsx';
 import FoodDetailPage from './pages/FoodDetailPage.jsx';
-
+import Navbar from './components/navbar.jsx';
 /**
  * เส้นทางทั้งหมดของระบบ ตรงกับ 4 หน้าจอในดีไซน์
  *   /foods            หน้า 1 รายการอาหาร
@@ -14,6 +14,8 @@ import FoodDetailPage from './pages/FoodDetailPage.jsx';
  */
 export default function App() {
   return (
+    <>
+    <Navbar />
     <Routes>
       <Route path="/" element={<Navigate to="/foods" replace />} />
       <Route path="/foods" element={<FoodListPage />} />
@@ -22,5 +24,6 @@ export default function App() {
       <Route path="/foods/:id/edit" element={<FoodFormPage mode="edit" />} />
       <Route path="*" element={<p style={{ padding: 32 }}>ไม่พบหน้านี้</p>} />
     </Routes>
+    </>
   );
 }

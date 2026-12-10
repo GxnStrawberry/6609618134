@@ -1,9 +1,9 @@
-import { useLocation ,Link } from "react-router-dom";
+import { useLocation ,Link ,NavLink} from "react-router-dom";
 import React from 'react'
-import './Navbar.css'
+import './Navbart.css'
 
 
-function Navbar() {
+function Navbart() {
 
     const { pathname } = useLocation();
   return (
@@ -16,8 +16,8 @@ function Navbar() {
             
 
             <div className="menu-navbar">
-                <Link className="Link-btn" to='/foods' >รายการอาหาร</Link>
-                <Link className="Link-btn" to="/foods/new" >เพิ่มอาหาร</Link>
+                <NavLink className="Link-btn" to='/foods' >รายการอาหาร</NavLink>
+                <NavLink className="Link-btn" to="/foods/new" >เพิ่มอาหาร</NavLink>
             </div>
 
         </div>
@@ -29,4 +29,4 @@ function Navbar() {
   )
 }
 
-export default Navbar ; 
+export default Navbart ; 

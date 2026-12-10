@@ -2,7 +2,7 @@ import { Routes, Route, Navigate } from 'react-router-dom';
 import FoodListPage from './pages/FoodListPage.jsx';
 import FoodFormPage from './pages/FoodFormPage.jsx';
 import FoodDetailPage from './pages/FoodDetailPage.jsx';
-import Navbar from './components/Navbar.jsx';
+import Navbar from './components/Navbart.jsx';
 /**
  * เส้นทางทั้งหมดของระบบ ตรงกับ 4 หน้าจอในดีไซน์
  *   /foods            หน้า 1 รายการอาหาร

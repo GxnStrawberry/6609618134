@@ -1,6 +1,6 @@
 .mainfood-contanier{
-    max-width: 960px;
-    margin: 0 auto;
+    max-width:1240px ; 
+    margin:  0 auto;
     padding: var(--page-padding);
 }
 .search-container {
@@ -44,18 +44,20 @@
 }
 .table-card table {
     width: 100%;
+    min-width: 760px;
     border-collapse: collapse;
 }
 .table-card th,td {
-    padding: 10px 24px;
+    padding: 16px 24px;
     text-align: left;
-    border-bottom:1px solid var(--color-line) ;
+    border-bottom:1px solid var(--color-row-sep) ;
 }
 .table-card th {
-    font-size: 14px;
+    font-size: var(--font-label);
     font-weight: 600;
-    color: var(--color-head-text);
+    color: var(--color-text);
     text-align: left;
+    background-color: var(--color-table-head-list);
 }
 .btn-add {
     display: inline-flex;
@@ -91,8 +93,8 @@
     justify-content: space-between;
     align-items: center;
     padding: 14px 24px;
-    background-color: var(--color-row-zebra);
-    background-top:1px solid var(--color-row-sep) ;
+    background-color: var(--color-surface);
+    border-top:1 px solid var(--color-row-sep) ;
     font-size: var(--font-small);
     color: var(--color-text-muted);
 }

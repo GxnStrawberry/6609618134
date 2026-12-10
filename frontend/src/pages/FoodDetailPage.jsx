@@ -53,7 +53,7 @@ export default function FoodDetailPage() {
 
   return (
     <main className='main-container' style={{ padding: 32 }}>
-      <div>
+      <div className='breadcrumb'>
       <Link to='/foods'>รายการอาหาร  </Link> 
       <span>/ {food.name}</span>
       </div>
@@ -70,8 +70,9 @@ export default function FoodDetailPage() {
       </div>
 
       <section className='food-card'>
-      <table>
-        <thead > <h2>วัตถุดิบ</h2>
+        <h2>วัตถุดิบ</h2>
+        <table>
+        <thead > 
           <tr>
             <th className='excel-math'>ชื่อวัตถุดิบ</th>
             <th className='excel-total'>ปริมาณ</th>

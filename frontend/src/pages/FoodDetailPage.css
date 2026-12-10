@@ -1,61 +1,81 @@
 .main-container{
     max-width: 960px;
     margin: 0 auto;
+    padding: 0;
+    font-family: var(--font-family);
     padding: var(--page-padding);
+}
+.breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: var(--font-label);
+    color: var(--color-text-muted);
+    margin-bottom: 16px;
 }
 .food-card{
     display: flex;
+    font-family: var(--font-family);
     flex-direction: column;
-    gap: var(--field-gap);
     margin-top: var(--section-gap);
     padding: var(--card-padding);
     background: var(--color-surface);
     border: 1px solid var(--color-border);
     border-radius: var(--radius-card);
+    overflow: hidden;
+    padding: 0;
     box-shadow: var(--shadow-card);
 }
 .food-card h2 {
-    margin: 0 0 16px;
+    margin: 0 ;
     font-size: var(--font-h2);
+    padding: 24px 24px 16px;
+    font-family: var(--font-family);
     font-weight: 600;
+    color: var(--color-text);
 }
 .food-card table {
+    font-family: var(--font-family);
     width: 100%;
-    border-collapse: separate;
-    border-spacing: 0;
-    border: 1px solid var(--color-table-border);
-    border-radius: var(--radius-control);
-    overflow: hidden;
+    border-collapse: collapse;
+    
 }
-.food-card {
-  padding: 12px 16px;
-  text-align: left;
-  vertical-align: top;
-  border-bottom: 1px solid var(--color-row-sep);
+.food-card th{
+    padding: 14px 24px;
+    font-size: var(--font-label);
+    font-family: var(--font-family);
+    font-weight: 600;
+    background-color: var(--color-table-head);
+    color: var(--color-table-head-text);
 }
-.food-card  {
-  padding: 12px 16px;
-  text-align: left;
-  vertical-align: top;
-  border-bottom: 1px solid var(--color-row-sep);
-}
+
 .food-header{
+    font-family: var(--font-family);
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
     gap: 16px;
     margin-bottom: var(--section-gap);
 }
+.ing-note{
+    margin-top: 4px;
+    font-size: var(--font-small);
+    color: var(--color-text-muted);
+}
 .food-action{
+    font-family: var(--font-family);
     display: flex;
     gap: 12px;
     flex-shrink: 0;
 }
+
 .food-info h1 {
+    font-family: var(--font-family);
     font-size: var(--font-h1);
     color: var(--color-text);
 }
 .food-info p{
+    font-family: var(--font-family);
     font-size: var(--font-body);
     color: var(--color-text-muted);
 }
@@ -63,29 +83,43 @@
     background-color: var(--color-page);
     color: var(--color-table-head-text);
     text-align: left;
+    font-family: var(--font-family);
 }
 .excel-total{
     text-align: right;
+    font-family: var(--font-family);
     color: var(--color-table-head-text);
     background-color: var(--color-page);
 }
 .excel-sumtotal{
     text-align: center;
+    font-family: var(--font-family);
     color: var(--color-table-head-text);
     background-color: var(--color-page);
 }
+.footer-card td {
+    background-color: var(--color-table-head);
+    color: var(--color-table-head-text);
+    font-weight: 600;
+    border-bottom: none;
+}
 .total-label{
+    font-family: var(--font-family);
     text-align: right;
     font-weight: 600;
 }
 .sub-total{
+    font-family: var(--font-family);
     text-align: right;
 }
+
+
 .sum-total{
     text-align: center;
-    
+    font-family: var(--font-family);    
 }
 .btn-delet{
+    font-family: var(--font-family);
     height: var(--control-height);
     padding: 0 20px;
     border-radius: var(--radius-control);
@@ -101,9 +135,11 @@
     border: 1px solid var(--color-error-border);
 }
 .btn-delet:hover{
+    font-family: var(--font-family);
     background-color: var(--color-error-bg);
 }
 .btn-edit{
+    font-family: var(--font-family);
     height: var(--control-height);
     padding: 0 20px;
     border-radius: var(--radius-control);
@@ -118,15 +154,38 @@
     color: var(--color-on-primary);
     border: 1px solid var(--color-primary);
 }
+.excel-qty {
+    width: 120px;
+    text-align: right;
+}
+.excel-cost {
+    width: 170px;
+    text-align: right;
+}
+
+.excel-sumtotal {
+    width: 150px;
+    text-align: center;
+}
 .btn-edit:hover{
+    font-family: var(--font-family);
     background-color: var(--color-primary-hover);
     border-color: var(--color-primary-hover);
 }
 .sum-total{
+    font-family: var(--font-family);
     align-items: center;
+}
+.main-container .food-card tbody tr:nth-child(odd) {
+    background-color: var(--color-surface);
+}
+
+.main-container .food-card tbody tr:nth-child(even) {
+    background-color: var(--color-row-zebra);
 }
 .delete-card {
     position: fixed;
+    font-family: var(--font-family);
     inset: 0;
     background-color: rgba(27, 31, 30, 0.5);
     display: flex;
@@ -140,6 +199,7 @@
     max-width: 440px;
     background-color: var(--color-surface);
     border-radius: 12px;
+    font-family: var(--font-family);
     padding: 24px;
     box-shadow: 0 12px 32px rgba(27, 31, 30, 0.2);
     font-family: var(--font-family);
@@ -150,10 +210,12 @@
     margin: 0 0 8px;
     font-size: var(--font-h2, 20px);
     font-weight: 600;
+    font-family: var(--font-family);
     color: var(--color-text);
 }
 .delete-box p {
     margin: 0 0 22px;
+    font-family: var(--font-family);
     font-size: var(--font-body, 16px);
     color: var(--color-text-muted);
     line-height: 1.5;
@@ -161,9 +223,11 @@
 
 .delete-box p strong {
     color: var(--color-text);
+    font-family: var(--font-family);
 }
 .delete-actions {
     display: flex;
+    font-family: var(--font-family);
     justify-content: flex-end;
     align-items: center;
     gap: 12px;
@@ -171,9 +235,10 @@
 .delete-actions .btn-cancel {
     height: var(--control-height, 42px);
     padding: 0 20px;
-    background-color: var(--color-surface, #ffffff);
+    font-family: var(--font-family);
+    background-color: var(--color-surface);
     color: var(--color-text, #1b1f1e);
-    border: 1px solid var(--color-input-border, #d5dcd9);
+    border: 1px solid var(--color-input-border);
     border-radius: var(--radius-control, 8px);
     font-family: inherit;
     font-size: var(--font-body, 16px);
@@ -181,27 +246,31 @@
     cursor: pointer;
 }
 .delete-actions .btn-cancel:hover:not(:disabled) {
-    background-color: var(--color-row-zebra, #f5f7f6);
+    background-color: var(--color-row-zebra);
+    font-family: var(--font-family);
 }
 
 .delete-actions .btn-confirm {
     height: var(--control-height, 42px);
     padding: 0 20px;
-    background-color: var(--color-error-text, #c62828);
+    font-family: var(--font-family);
+    background-color: var(--color-error-text);
     color: #ffffff;
-    border: 1px solid var(--color-error-text, #c62828);
-    border-radius: var(--radius-control, 8px);
+    border: 1px solid var(--color-error-text);
+    border-radius: var(--radius-control);
     font-family: inherit;
-    font-size: var(--font-body, 16px);
+    font-size: var(--font-body);
     font-weight: 500;
     cursor: pointer;
 }
 
 .delete-actions .btn-confirm:hover:not(:disabled) {
     opacity: 0.9;
+    font-family: var(--font-family);
 }
 
 .delete-actions .btn-cancel:disabled .delete-actions .btn-confirm:disabled {
     opacity: 0.5;
+    font-family: var(--font-family);
     cursor: not-allowed;
 }

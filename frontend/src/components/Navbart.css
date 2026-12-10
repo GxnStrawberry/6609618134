@@ -28,7 +28,7 @@
   width: 32px;
   height: 32px;
   border-radius: 8px;
-  background-color: var(--color-primary, #0f4c3a);
+  background-color: var(--color-primary);
   display: inline-block;
   flex-shrink: 0;
 }
@@ -36,7 +36,7 @@
 .title-card {
   font-size: 16px;
   font-weight: 600;
-  color: var(--color-text, #1b1f1e);
+  color: var(--color-text);
 }
 
 .menu-navbar {
@@ -50,15 +50,15 @@
   text-decoration: none;
   font-size: 15px;
   font-weight: 400;
-  color: var(--color-text-muted, #5c6662);
+  color: var(--color-text-muted);
   transition: color 0.15s ease;
 }
 
 .Link-btn:hover {
-  color: var(--color-primary, #0f4c3a);
+  color: var(--color-primary);
 }
 
 .Link-btn.active {
-  color: var(--color-primary, #0f4c3a);
+  color: var(--color-primary);
   font-weight: 600;
 }

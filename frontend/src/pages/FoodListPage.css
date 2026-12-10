@@ -2,6 +2,7 @@
     max-width:1240px ; 
     margin:  0 auto;
     padding: var(--page-padding);
+    font-family: var(--font-family);
 }
 .search-container {
     display: flex;
@@ -13,11 +14,13 @@
     border: 1px solid var(--color-border);
     border-radius: var(--radius-card);
     box-shadow: var(--shadow-card);
+    font-family: var(--font-family);
 }
 
 .search-container label {
     font-size: var(--font-label);
     font-weight: 500;
+    font-family: var(--font-family);
 }
 
 .search-container input {
@@ -29,11 +32,13 @@
     border-radius:var(--radius-control);
     outline: none;
     box-sizing: border-box;
+    font-family: var(--font-family);
 }
 
 .search-container input:focus {
     border-color: var(--color-primary);
     box-shadow: 0 0 0 3px #7FB8AB;
+    font-family: var(--font-family);
 }
 .table-card{
     margin-top: 24px;
@@ -41,26 +46,31 @@
     background: var(--color-surface);
     border: 1px solid var(--color-border);
     border-radius: var(--radius-card);
+    font-family: var(--font-family);
 }
 .table-card table {
     width: 100%;
     min-width: 760px;
     border-collapse: collapse;
+    font-family: var(--font-family);
 }
 .table-card th,td {
     padding: 16px 24px;
     text-align: left;
+    font-family: var(--font-family);
     border-bottom:1px solid var(--color-row-sep) ;
 }
 .table-card th {
     font-size: var(--font-label);
     font-weight: 600;
+    font-family: var(--font-family);
     color: var(--color-text);
     text-align: left;
     background-color: var(--color-table-head-list);
 }
 .btn-add {
     display: inline-flex;
+    font-family: var(--font-family);
     align-items: center;
     justify-content: center;
     height: var(--control-height);
@@ -78,18 +88,23 @@
 }
 .btn-add:hover{
     background-color: var(--color-primary-hover);
+    font-family: var(--font-family);
 }
 .tiltle{
     color: var(--color-text-muted);
+    font-family: var(--font-family);
 }
 .list-food{
     color: var(--color-primary);
+    font-family: var(--font-family);
 }
 .list-ingredient{
     color: var(--color-text-muted);
+    font-family: var(--font-family);
 }
 .table-footer{
     display: flex;
+    font-family: var(--font-family);
     justify-content: space-between;
     align-items: center;
     padding: 14px 24px;
@@ -102,8 +117,10 @@
     display: flex;
     align-items: center;
     gap: 8px;
+    font-family: var(--font-family);
 }
 .btn-page {
+    font-family: var(--font-family);
     height: 36px;
     background-color: var(--color-surface);
     color: var(--color-text);
@@ -119,19 +136,23 @@
     background-color: var(--color-row-selected);
     border-color: var(--color-primary);
     color: var(--color-primary);
+    font-family: var(--font-family);
 }
 .btn-page:disabled {
-    background-color: var(--color-surface, #ffffff);
-    color: var(--color-text-faint, #9aa3a0);
-    border-color: var(--color-input-border, #d5dcd9);
+    font-family: var(--font-family);
+    background-color: var(--color-surface);
+    color: var(--color-text-faint);
+    border-color: var(--color-input-border);
     opacity: 0.65;
     cursor: not-allowed;
 }
 .empty-food{
     text-align: center;
     color: var(--color-text-muted);
+    font-family: var(--font-family);
 
 }
 .empty-food b {
+    font-family: var(--font-family);
   color: var(--color-text, #1b1f1e);
 }

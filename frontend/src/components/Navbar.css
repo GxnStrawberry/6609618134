@@ -7,8 +7,58 @@
     z-index: 100;
 }
 .navbar-card {
-    max-width: 1200px;
-    margin: auto;
     display: flex;
-    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    user-select: none;
+}
+.navbar-inner {
+  max-width: 1200px;
+  height: 64px;
+  margin: 0 auto;
+  padding: 0 32px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-sizing: border-box;
+}
+
+
+.logo-card {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background-color: var(--color-primary, #0f4c3a);
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.title-card {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--color-text, #1b1f1e);
+}
+
+.menu-navbar {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  color: red;
+}
+
+.Link-btn {
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 400;
+  color: var(--color-text-muted, #5c6662);
+  transition: color 0.15s ease;
+}
+
+.Link-btn:hover {
+  color: var(--color-primary, #0f4c3a);
+}
+
+.Link-btn.active {
+  color: var(--color-primary, #0f4c3a);
+  font-weight: 600;
 }

@@ -21,7 +21,7 @@ export default function FoodListPage() {
   const [debounce , setDebounce] = useState("") ; 
   const [page ,setPage] = useState(1); 
   const [total , setTotal] = useState(0);
-  const pageSize = 5 ; 
+  const pageSize = 10 ; 
 
 
   useEffect(() => {

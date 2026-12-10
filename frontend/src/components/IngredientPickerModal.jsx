@@ -80,6 +80,18 @@ export default function IngredientPickerModal({ open, onClose, onConfirm }) {
   }
   const Listpicked = Object.values(picked);
   
+  const selectAll = items.length > 0 && items.every((it) => Boolean(picked[it.id])) ; 
+
+  const selectAlltoggle = (checked) => {
+    setPicked((prev) => {
+      const next = {...prev};
+      items.forEach((it) => (checked ? (next[it.id] = it) : delete next[it.id]))
+      return next ; 
+
+
+    })
+  };
+
 
 
   if (!open) return null;
@@ -123,7 +135,7 @@ export default function IngredientPickerModal({ open, onClose, onConfirm }) {
               <table>
                 <thead>
                   <tr>
-                    <th><input type='checkbox'></input></th>
+                    <th><input type='checkbox' disabled={noCategory || items.length === 0} checked={selectAll} onChange={(e) => selectAlltoggle(e.target.checked)}></input></th>
                     <th>ชื่อวัตถุดิบ</th>
                     <th>ต้นทุน</th>
                   </tr>

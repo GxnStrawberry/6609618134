@@ -1,23 +1,30 @@
-# DTI300 — ระบบจัดเก็บข้อมูลอาหารสำเร็จรูป
+# ระบบจัดเก็บข้อมูลอาหารสำเร็จรูป
 
-โจทย์สอบปฏิบัติส่วน Frontend ของวิชา DTI300
-repo นี้มีสองโปรเจกต์อยู่ด้วยกัน backend เตรียมไว้ให้ครบแล้ว นักศึกษาทำเฉพาะ frontend
+เว็บสำหรับจัดการเมนูอาหารและวัตถุดิบ พัฒนาด้วย React และ Vite โดย frontend เรียกใช้งาน Mock API ที่สร้างด้วย Express
 
-```
-dti300-food-admin/
-├── backend/     Mock API ด้วย Express — เตรียมไว้ให้แล้ว ไม่ต้องแก้
-└── frontend/    React + Vite — โครงเปล่า นี่คือส่วนที่ต้องทำ
-```
+## สิ่งที่ระบบต้องมี
 
-## ต้องมีอะไรก่อน
+- **รายการอาหาร:** แสดงชื่อเมนู วัตถุดิบ และต้นทุนรวม ค้นหาจากชื่ออาหารหรือวัตถุดิบ และแบ่งหน้า
+- **เพิ่มอาหาร:** กรอกชื่อและคำอธิบาย เลือกวัตถุดิบ ระบุปริมาณ และดูต้นทุนที่คำนวณจากปริมาณ × ต้นทุนต่อหน่วย
+- **แก้ไขอาหาร:** โหลดข้อมูลเดิม แก้ชื่อ คำอธิบาย หรือวัตถุดิบ แล้วบันทึก
+- **รายละเอียดอาหาร:** แสดงวัตถุดิบ ปริมาณ ต้นทุนต่อหน่วย ต้นทุนแต่ละรายการ และต้นทุนรวม
+- **ลบอาหาร:** ให้ยืนยันก่อนลบ
+- **เลือกวัตถุดิบ:** เลือกหมวดหมู่ก่อนดูหรือค้นหารายการวัตถุดิบ
+- **สถานะและข้อผิดพลาด:** แจ้งสถานะกำลังโหลด ข้อมูลว่าง ข้อมูลไม่ถูกต้อง และข้อผิดพลาดจาก API
 
-Node 18 ขึ้นไป ตรวจด้วย `node -v`
+## ข้อกำหนดและเทคโนโลยี
 
-## รันทั้งสองโปรเจกต์
+- Node.js 18 ขึ้นไป
+- Frontend: React, React Router และ Vite
+- Backend: Express Mock API
+- ใช้ CSS tokens ใน `frontend/src/styles/tokens.css` สำหรับสีและรูปแบบ
+- ข้อมูล backend เก็บในหน่วยความจำ เมื่อรีสตาร์ต backend จะกลับเป็นข้อมูลเริ่มต้น
 
-ต้องเปิด **สอง terminal** แล้วรันคู่กัน
+## วิธีติดตั้งและเริ่มใช้งาน
 
-### Terminal ที่ 1 — backend
+เปิด terminal 2 หน้าต่างจากโฟลเดอร์โปรเจกต์
+
+### 1. เริ่ม Backend
 
 ```bash
 cd backend
@@ -25,10 +32,9 @@ npm install
 npm start
 ```
 
-ขึ้นที่ `http://localhost:3001/api`
-เปิดดูในเบราว์เซอร์จะเห็นรายการ endpoint ทั้งหมด
+Backend ใช้พอร์ต `3001` และ API อยู่ที่ `http://localhost:3001/api`
 
-### Terminal ที่ 2 — frontend
+### 2. เริ่ม Frontend
 
 ```bash
 cd frontend
@@ -36,105 +42,69 @@ npm install
 npm run dev
 ```
 
-ขึ้นที่ `http://localhost:5173`
+เปิดเว็บที่ `http://localhost:5173` โดย Vite proxy ส่งคำขอ `/api` ไปยัง backend พอร์ต 3001
 
-เปิดหน้าเว็บแล้วถ้าเห็นรายการอาหาร 5 เมนูพร้อมราคา แปลว่าเชื่อมต่อกันเรียบร้อย
+## หน้าและเส้นทาง
 
-> ไม่ต้องตั้งค่า CORS หรือ base url เอง `vite.config.js` ตั้ง proxy ไว้แล้ว
-> ยิง `/api/...` จากหน้าเว็บได้ตรง ๆ vite จะส่งต่อไปที่พอร์ต 3001 ให้
-
-## คำสั่งที่ใช้บ่อย
-
-| ที่ไหน | คำสั่ง | ทำอะไร |
-| --- | --- | --- |
-| backend | `npm start` | รัน API |
-| backend | `npm run dev` | รันแบบ watch แก้ไฟล์แล้วรีสตาร์ตเอง |
-| backend | `npm run slow` | หน่วงทุกคำขอ 800 ms ไว้ทดสอบ loading state |
-| frontend | `npm run dev` | รัน dev server |
-| frontend | `npm run build` | build ขึ้น production |
-| frontend | `npm run preview` | เปิดดูผล build |
-
-## โครง frontend ที่เตรียมไว้ให้
-
-```
-frontend/src/
-├── main.jsx                          ตั้ง BrowserRouter และโหลด css
-├── App.jsx                           เส้นทางทั้งหมด 4 หน้า
-├── api/client.js                     ตัวห่อ fetch ครบทั้ง 7 endpoint พร้อม ApiError
-├── pages/
-│   ├── FoodListPage.jsx              หน้า 1 — ต่อ API ไว้ให้แล้วเป็นตัวอย่าง
-│   ├── FoodFormPage.jsx              หน้า 2 — โครงเปล่า
-│   └── FoodDetailPage.jsx            หน้า 4 — โครงเปล่า
-├── components/
-│   └── IngredientPickerModal.jsx     หน้า 3 — โครงเปล่า
-└── styles/
-    ├── tokens.css                    สี ขนาด ระยะ จากดีไซน์ ครบทุกค่า
-    └── base.css                      รีเซ็ตขั้นต่ำ ฟอนต์ และวง focus
-```
-
-ทุกไฟล์ที่เป็นโครงเปล่ามีคอมเมนต์หัวไฟล์บอกไว้ว่าต้องทำอะไรบ้างตามดีไซน์
-
-**ใช้ตัวแปรใน `tokens.css` แทนการพิมพ์รหัสสีเอง** เช่น
-
-```css
-background: var(--color-surface);
-border: 1px solid var(--color-border);
-border-radius: var(--radius-card);
-```
-
-### เส้นทางของหน้าจอ
-
-| URL | หน้า |
+| เส้นทาง | หน้า |
 | --- | --- |
-| `/foods` | รายการอาหาร |
+| `/foods` | รายการอาหาร ค้นหา และแบ่งหน้า |
 | `/foods/new` | ฟอร์มเพิ่มอาหาร |
-| `/foods/:id` | รายละเอียดอาหาร |
+| `/foods/:id` | รายละเอียดและลบอาหาร |
 | `/foods/:id/edit` | ฟอร์มแก้ไขอาหาร |
+| Modal ในหน้าฟอร์ม | เลือกหมวดหมู่และวัตถุดิบ |
 
-Modal เลือกวัตถุดิบไม่มี URL ของตัวเอง เป็น state ที่เปิดทับบนหน้าฟอร์ม
+## API ที่ Frontend ใช้
 
-### เรียก API อย่างไร
+| Method | Endpoint | การใช้งาน |
+| --- | --- | --- |
+| GET | `/api/foods` | รายการอาหาร รองรับ `q`, `page`, `pageSize` |
+| GET | `/api/foods/:id` | อ่านรายละเอียดอาหาร |
+| POST | `/api/foods` | สร้างอาหาร |
+| PUT | `/api/foods/:id` | แก้ไขอาหาร |
+| DELETE | `/api/foods/:id` | ลบอาหาร |
+| GET | `/api/ingredient-categories` | อ่านหมวดหมู่วัตถุดิบ |
+| GET | `/api/ingredients` | อ่านวัตถุดิบ รองรับ `categories` และ `q` |
 
-```jsx
-import { listFoods, createFood, ApiError } from '../api/client.js';
+ดูรายละเอียด request/response และกฎตรวจสอบข้อมูลได้ที่ [backend/README.md](backend/README.md)
 
-const res = await listFoods({ q: 'กุ้ง', page: 1, pageSize: 10 });
-console.log(res.data, res.meta);
+### ตัวอย่างข้อมูลสำหรับสร้างหรือแก้ไขอาหาร
 
-try {
-  await createFood({ name: 'ผัดกะเพรา', ingredients: [...] });
-} catch (err) {
-  if (err instanceof ApiError && err.status === 422) {
-    // err.fields = { name: '...', 'ingredients[0].quantity': '...' }
-    setErrors(err.fields);
-  }
+```json
+{
+  "name": "ผัดกะเพรา",
+  "description": "เสิร์ฟพร้อมข้าว",
+  "ingredients": [
+    {
+      "ingredientId": "ing-001",
+      "quantity": 2,
+      "note": ""
+    }
+  ]
 }
 ```
 
-## API
+เมื่อข้อมูลไม่ผ่านการตรวจสอบ API จะตอบสถานะ `422` พร้อมรายละเอียดช่องที่ผิด ส่วนการลบที่สำเร็จตอบ `204` โดยไม่มี response body
 
-7 เส้น รายละเอียดทั้งหมดอยู่ใน [`backend/README.md`](./backend/README.md)
+## คำสั่งที่ใช้บ่อย
 
-| # | Method | Path | ใช้ที่หน้า |
-| --- | --- | --- | --- |
-| 1 | GET | `/api/foods` | รายการอาหาร |
-| 2 | GET | `/api/foods/:id` | รายละเอียด และฟอร์มตอนแก้ไข |
-| 3 | POST | `/api/foods` | ฟอร์มตอนเพิ่ม |
-| 4 | PUT | `/api/foods/:id` | ฟอร์มตอนแก้ไข |
-| 5 | DELETE | `/api/foods/:id` | รายละเอียด |
-| 6 | GET | `/api/ingredients` | Modal เลือกวัตถุดิบ |
-| 7 | GET | `/api/ingredient-categories` | Modal เลือกวัตถุดิบ |
+| โฟลเดอร์ | คำสั่ง | การทำงาน |
+| --- | --- | --- |
+| `backend` | `npm start` | เริ่ม Mock API |
+| `backend` | `npm run dev` | เริ่ม API แบบ watch |
+| `backend` | `npm run slow` | หน่วง API 800 ms เพื่อดูสถานะกำลังโหลด |
+| `frontend` | `npm run dev` | เริ่มเว็บสำหรับพัฒนา |
+| `frontend` | `npm run build` | สร้าง production build |
+| `frontend` | `npm run preview` | เปิดดู production build |
+| `frontend` | `npm run lint` | ตรวจโค้ดด้วย oxlint |
 
-ข้อมูลเก็บในหน่วยความจำ ปิดเซิร์ฟเวอร์แล้วหาย
-คืนค่าตั้งต้นระหว่างทางได้ด้วย `curl -X POST http://localhost:3001/api/_reset`
+คืนข้อมูล API เป็นค่าเริ่มต้นได้ด้วย:
 
-## ติดปัญหาบ่อย
+```bash
+curl -X POST http://localhost:3001/api/_reset
+```
 
-| อาการ | สาเหตุและทางแก้ |
-| --- | --- |
-| หน้าเว็บขึ้นว่าโหลดไม่ได้ | ยังไม่ได้รัน backend เปิด terminal ที่ 1 ให้เรียบร้อยก่อน |
-| `EADDRINUSE` พอร์ตชน | มีโปรเซสเดิมค้างอยู่ ปิดด้วย `npx kill-port 3001` หรือเปลี่ยนพอร์ตด้วย `PORT=3002 npm start` |
-| แก้ `data/db.json` แล้วไม่เปลี่ยน | ต้องรีสตาร์ต backend หรือใช้ `npm run dev` |
-| ข้อมูลเพี้ยนหลังทดสอบลบ | ยิง `POST /api/_reset` คืนค่าตั้งต้น |
-| ฟอนต์ไทยไม่ขึ้น | `base.css` โหลด Noto Sans Thai จาก Google Fonts ต้องต่อเน็ตอยู่ |
+## ข้อสังเกตจากการตรวจเว็บ
 
+- API มีหมวดวัตถุดิบ `dry` (“ของแห้งและอื่น ๆ”) แต่หน้าต่างเลือกวัตถุดิบแสดง 3 หมวด จึงควรเพิ่มหมวดนี้หรือกำหนดการจัดหมวดใหม่
+- พบคำเตือน React เรื่อง `key` ของรายการใน `FoodDetailPage` ควรตรวจแก้เพื่อไม่ให้มีคำเตือนใน console
